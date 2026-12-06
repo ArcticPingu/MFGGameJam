@@ -67,5 +67,7 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "MFGGameJam.slnx"
+    "dotnet.defaultSolution": "MFGGameJam.slnx",
+    "dotnet.projects.enableFileBasedPrograms": false,
+    "dotnet.preferCSharpExtension": true
 }
