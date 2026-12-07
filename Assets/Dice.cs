@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 
 public class Dice : MonoBehaviour
 {
-    public List<DiceFace> faces;
     public float speed;
     public float rollLength;
 
@@ -16,6 +15,8 @@ public class Dice : MonoBehaviour
 
     [SerializeField] SpriteRenderer renderer;
     public Rigidbody2D rb;
+
+    public DiceType diceType;
 
 
     public void Roll()
@@ -30,7 +31,7 @@ public class Dice : MonoBehaviour
 
         for (int i = 0; i < throwRollLength; i++)
         {
-            renderer.sprite = faces[i % faces.Count].sprite;
+            renderer.sprite = diceType.faces[i % diceType.faces.Count].sprite;
 
             float speedFactor = 1/speed;
             float slowDownFactor = Mathf.Pow((float)i/throwRollLength, rollLength / 5);
@@ -59,8 +60,8 @@ public class Dice : MonoBehaviour
 
         GetComponent<Rigidbody2D>().linearDamping = 15 - (dragTimeout * 15 / 0.3f);
         
-        transform.GetChild(0).gameObject.SetActive(dragTimeout > 0.1f);
-        transform.GetChild(1).gameObject.SetActive(selected);
+        transform.GetChild(1).gameObject.SetActive(dragTimeout > 0.1f);
+        transform.GetChild(0).gameObject.SetActive(selected);
     }
 
     void Start()

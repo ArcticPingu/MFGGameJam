@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     }
 
     public double souls;
+    public UIManager ui;
 
     [Header("Areas")]
     public Collider2D StashArea;
@@ -58,6 +59,7 @@ public class GameManager : MonoBehaviour
             }
 
             soulsText.text = souls + "";
+            ui.ShowStartSymbol(selectedDice == 5);
         }
     }
 
