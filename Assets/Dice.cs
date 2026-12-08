@@ -17,12 +17,12 @@ public class Dice : MonoBehaviour
 
     public bool selected;
 
-    [SerializeField] SpriteRenderer renderer;
+    [SerializeField] protected SpriteRenderer renderer;
     public Rigidbody2D rb;
 
     public DiceType diceType;
 
-    bool rolling;
+    protected bool rolling;
 
     public void Roll(System.Action rollCallback)
     {
@@ -39,15 +39,26 @@ public class Dice : MonoBehaviour
     //     }
     // }
 
-    public int Resolve()
+    public double Resolve()
     {
-        Debug.Log(currentFace.Value());
-        return currentFace.Value();
+        double value = currentFace.Value();
+
+        foreach (var item in outputFunctions)
+        {
+            Debug.Log(item);
+            Debug.Log(value + " / " + item.Invoke(value));
+
+            value = item.Invoke(value);
+        }
+
+        outputFunctions.Clear();
+
+        return value;
     }
 
     [SerializeReference, SubclassSelector] public DiceFace currentFace;
 
-    IEnumerator RollAnimation(System.Action rollCallback)
+    protected virtual IEnumerator RollAnimation(System.Action rollCallback)
     {
         rolling = true;
 
@@ -107,12 +118,20 @@ public class Dice : MonoBehaviour
     void Start()
     {
         GameManager.Instance.dices.Add(this);
+        renderer.sprite = diceType.faces[0].sprite;
+        currentFace = diceType.faces[0];
     }
 
     void OnDestroy()
     {
         if (GameManager.Instance != null)
             GameManager.Instance.dices.Remove(this);
+    }
+
+    List<System.Func<double, double>> outputFunctions = new();
+    public void AddOutputFunction(System.Func<double, double> func)
+    {
+        outputFunctions.Add(func);
     }
 }
 
@@ -121,4 +140,5 @@ public abstract class DiceFace
 {
     public Sprite sprite;
     public abstract int Value();
+    public abstract int onCollision(Dice dice);
 }

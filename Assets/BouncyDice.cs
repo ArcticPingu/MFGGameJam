@@ -1,0 +1,54 @@
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class BouncyDice : Dice
+{
+    [Header("Bouncy Vars")]
+    public PhysicsMaterial2D material2D;
+
+    void Awake()
+    {
+        GetComponent<Rigidbody2D>().sharedMaterial = material2D;
+        GetComponent<Rigidbody2D>().mass = 5;
+        GetComponent<Rigidbody2D>().angularDamping = 1000;
+
+
+    }
+
+    protected override IEnumerator RollAnimation(System.Action rollCallback)
+    {
+        rolling = true;
+
+        for (int i = 0; i < rollLength; i++)
+        {
+            currentFace = diceType.faces[i % diceType.faces.Count];
+            
+            renderer.sprite = currentFace.sprite;
+
+            float speedFactor = 1/speed;
+
+            Vector2 direction = new Vector2(Random.Range(-50f, 50f), Random.Range(-50f, 50f));
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            
+            rb.rotation = angle;
+            rb.linearVelocity = direction;
+
+            yield return new WaitForSeconds(speedFactor); //  * Random.Range(0.7f, 1.3f)
+        }
+
+        rollCallback.Invoke();
+
+        rolling = false;
+    }
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(!collision.collider.gameObject.CompareTag("dice") || GameManager.Instance.state != GameManager.GameState.rolling)
+            return;
+        
+        Debug.Log("Dice Collision");
+
+
+        currentFace.onCollision(collision.collider.GetComponent<Dice>());
+    }
+}
