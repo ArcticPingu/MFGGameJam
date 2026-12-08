@@ -1,3 +1,5 @@
+using System;
+using TMPro;
 using UnityEngine;
 
 public class InfoPanel : MonoBehaviour
@@ -6,9 +8,11 @@ public class InfoPanel : MonoBehaviour
     public float swayRight = 300;
     public float down = 700;
 
-    public bool showing;
+    [SerializeField] private bool showing;
     public RectTransform rectTransform;
 
+    public TextMeshProUGUI title;
+    public TextMeshProUGUI info;
 
     void Update()
     {
@@ -18,10 +22,20 @@ public class InfoPanel : MonoBehaviour
         {
             bool up = (Time.time % 10) > 5;
             target = Mathf.SmoothStep(swayLeft, swayRight, up ? (5 - (Time.time % 5) )/ 5 : (Time.time % 5) / 5);
+
+            if(showTimer < 0 || cooldownTimer > 0)
+                showing = false;
+                
+            showTimer -= Time.deltaTime;
         }
         else
         {
-            target = Mathf.SmoothStep(rectTransform.anchoredPosition.x, down, Time.time % 1);
+            if(cooldownTimer < 0 && showTimer > 0.1f)
+                showing = true;
+                
+            cooldownTimer -= Time.deltaTime;
+
+            target = down;
         }
 
         Vector2 pos = rectTransform.anchoredPosition;
@@ -36,5 +50,37 @@ public class InfoPanel : MonoBehaviour
         Vector2 pos = rectTransform.anchoredPosition;
         pos.x = down;
         rectTransform.anchoredPosition = pos;
+    }
+
+    EntityId currentId;
+    public float showTimer;
+    public float cooldownTimer;
+    bool updated;
+
+    public void ShowInfo(string title, string info, EntityId id)
+    {
+        if(currentId == id)
+        {
+            showTimer = 0.25f;
+
+            if(!updated)
+                UpdateInfo(title, info);
+
+            updated = true;
+        }
+        else
+        {
+            currentId = id;
+            cooldownTimer = 0.15f;
+            updated = false;
+        }
+    }
+
+    private void UpdateInfo(string title, string info)
+    {
+        showTimer = 1.3f;
+
+        this.title.text = title;
+        this.info.text = info;
     }
 }

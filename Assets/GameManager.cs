@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -12,6 +13,8 @@ public class GameManager : MonoBehaviour
             Destroy(Instance.gameObject);
         }
         Instance = this;
+
+        ui.startSymbol.onClick.AddListener(Roll);
     }
 
     public double souls;
@@ -22,7 +25,6 @@ public class GameManager : MonoBehaviour
     public Collider2D RollArea;
 
     public List<Dice> dices;
-    public List<Dice> oponentDices;
 
     [SerializeField] TextMeshPro soulsText;
     
@@ -38,15 +40,46 @@ public class GameManager : MonoBehaviour
     [ContextMenu("Play Round")]
     public void PlayRound()
     {
+        doneRolls = 0;
+        rolledDice = new();
+        int rolls = 0;
+
         foreach (Dice item in dices)
         {
-            item.Roll();
+            if(!item.selected)
+                continue;
+
+            rolls++;
+            rolledDice.Add(item);
+            item.Roll(() => doneRolls++);
+        }
+
+        StartCoroutine(WaitForRolls(rolls));
+    }
+
+    int doneRolls;
+    List<Dice> rolledDice;
+
+
+    IEnumerator WaitForRolls(int totalRolls)
+    {
+        yield return new WaitUntil(() => doneRolls >= totalRolls);
+
+        Debug.Log("Resolve");
+
+        foreach (Dice item in rolledDice)
+        {
+            souls += item.Resolve();
         }
     }
 
-    public void Resolve(bool lie)
+    void Roll()
     {
-        // state = GameState.resolution;
+        if(state != GameState.planing)
+            return;
+
+        state = GameState.rolling;
+        PlayRound();
     }
 
     void Update()
@@ -58,9 +91,14 @@ public class GameManager : MonoBehaviour
                 SelectMaxDice(item);
             }
 
-            soulsText.text = souls + "";
             ui.ShowStartSymbol(selectedDice == 5);
         }
+        else if (state == GameState.rolling)
+        {
+            ui.ShowStartSymbol(false);
+        }
+
+        soulsText.text = souls + "";
     }
 
     int selectedDice;

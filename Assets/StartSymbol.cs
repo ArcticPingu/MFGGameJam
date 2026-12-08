@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class StartSymbol : MonoBehaviour
+public class StartSymbol : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public UnityEvent onClick;
     public bool showing;
@@ -11,6 +13,7 @@ public class StartSymbol : MonoBehaviour
     public float swayLow = -200;
     public float down = -500;
 
+    public Material showMat;
 
     public void Click()
     {
@@ -43,6 +46,24 @@ public class StartSymbol : MonoBehaviour
         Vector2 pos = rectTransform.anchoredPosition;
         pos.y = down;
         rectTransform.anchoredPosition = pos;
+
+        
+        showMat = transform.GetChild(0).GetComponent<Image>().material;
+        SetColor(new Color(161, 191, 73) / 255);
     }
 
+    void SetColor(Color color)
+    {
+        showMat.SetColor("Color_1256EBB7", color);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetColor(new Color(161, 191, 73) / 255);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetColor(Color.red * 7);
+    }
 }
