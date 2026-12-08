@@ -23,7 +23,7 @@ public class DiceRaycaster : MonoBehaviour
             hoveringDice = null;
         
 
-        if(hit && Mouse.current.leftButton.IsPressed())
+        if(hit && Mouse.current.leftButton.IsPressed() && draggingDice == null)
         {
             draggingDice = hoveringDice;
         }

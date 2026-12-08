@@ -23,10 +23,10 @@ public class GameManager : MonoBehaviour
     [Header("Areas")]
     public Collider2D StashArea;
     public Collider2D RollArea;
-
     public List<Dice> dices;
-
     [SerializeField] TextMeshPro soulsText;
+
+    public GameObject soulsAdd;
     
     public enum GameState
     {
@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
 
         foreach (Dice item in rolledDice)
         {
-            souls += item.Resolve();
+            SpawnSoulsAdd(item.transform.position, item.Resolve());
         }
     }
 
@@ -124,5 +124,11 @@ public class GameManager : MonoBehaviour
                 selectedDice -= 1;
             }
         }
+    }
+
+    void SpawnSoulsAdd(Vector2 pos, double val)
+    {
+        GameObject go = Instantiate(soulsAdd, pos + new Vector2(0,0.7f), Quaternion.identity);
+        go.GetComponent<FloatingSouls>().Init(val);
     }
 }

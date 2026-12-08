@@ -64,6 +64,10 @@ public class StartSymbol : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        SetColor(Color.red * 7);
+        Color color = 0.1f * new Color(161, 191, 73);
+        color.a = 1;
+
+        SetColor(color);
+
     }
 }
