@@ -1294,10 +1294,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.027846027
-    y: 0.027656477
-    width: 0.94348896
-    height: 0.94323146
+    x: 0.028618151
+    y: 0.029069766
+    width: 0.941946
+    height: 0.94186044
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -6202,7 +6202,7 @@ PlayableDirector:
   m_InitialState: 1
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
-  m_InitialTime: 13
+  m_InitialTime: 0
   m_SceneBindings:
   - key: {fileID: -3429728109958092279, guid: dea2412bc21bfad4893a56bc021e8996, type: 2}
     value: {fileID: 754939184}
