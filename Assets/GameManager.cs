@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshPro soulsText;
 
     public GameObject soulsAdd;
-    
+    public AudioClip clip;    
     public enum GameState
     {
         planing,
@@ -35,6 +35,8 @@ public class GameManager : MonoBehaviour
     }
 
     public GameState state;
+    bool soulsTextAnimation;
+    int round;
 
     
     [ContextMenu("Play Round")]
@@ -57,6 +59,12 @@ public class GameManager : MonoBehaviour
         StartCoroutine(WaitForRolls(rolls));
     }
 
+    void Start()
+    {
+        AudioManager.Instance.FadeInSong(clip);
+        ChangeState(GameState.planing);
+    }
+
     int doneRolls;
     List<Dice> rolledDice;
 
@@ -71,6 +79,9 @@ public class GameManager : MonoBehaviour
         {
             SpawnSoulsAdd(item.transform.position, item.Resolve());
         }
+
+        yield return new WaitForSeconds(1);
+        ChangeState(GameState.planing);
     }
 
     void Roll()
@@ -78,7 +89,7 @@ public class GameManager : MonoBehaviour
         if(state != GameState.planing)
             return;
 
-        state = GameState.rolling;
+        ChangeState(GameState.rolling);
         PlayRound();
     }
 
@@ -98,7 +109,50 @@ public class GameManager : MonoBehaviour
             ui.ShowStartSymbol(false);
         }
 
-        soulsText.text = souls + "";
+        if(!soulsTextAnimation)
+            soulsText.text = souls.ToString();
+    }
+    
+    void ChangeState(GameState newState)
+    {
+        switch (newState)
+        {
+            case GameState.planing: 
+                    round++;
+                    StartCoroutine(ShowRoundNumber());
+                    state = GameState.planing;
+                break;
+
+            case GameState.rolling: 
+                    state = GameState.rolling;
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    IEnumerator ShowRoundNumber()
+    {
+        soulsTextAnimation = true;
+
+        soulsText.text = "";
+
+        string wholeText = "Round " + round;
+        int i = 0;
+
+        while(i < 10)
+        {   
+            if(i < wholeText.Length)
+            {
+                soulsText.text += wholeText[i];
+                i++;
+            }
+
+            yield return new WaitForSeconds(0.35f);
+        }
+
+        soulsTextAnimation = false;
     }
 
     int selectedDice;

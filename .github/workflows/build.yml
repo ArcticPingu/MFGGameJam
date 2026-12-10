@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  webgl:
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      UNITY_EDITORS_DIR: C:\Program Files\Unity\Hub\Editor
+      BUILD_DIR: Builds/WebGL
+      ITCH_TARGET: arctic-pingu/mfgjamtest:webgl
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          clean: false
+
+      - name: Clean
+        run: |
+          git clean -ffd
+          git reset --hard HEAD
+          if (Test-Path $env:BUILD_DIR) { Remove-Item -Recurse -Force $env:BUILD_DIR }
+
+      - name: Build
+        run: |
+          $version = (Select-String -Path ProjectSettings/ProjectVersion.txt -Pattern '^m_EditorVersion:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+          $unity = "$env:UNITY_EDITORS_DIR\$version-x86_64\Editor\Unity.exe"
+          $log = "$env:GITHUB_WORKSPACE\build.log"
+          $unityArgs = @(
+            '-batchmode', '-nographics', '-quit',
+            '-projectPath', "`"$env:GITHUB_WORKSPACE`"",
+            '-buildTarget', 'WebGL',
+            '-executeMethod', 'BuildScript.Build',
+            '-buildOutput', "`"$env:BUILD_DIR`"",
+            '-logFile', "`"$log`""
+          )
+          $p = Start-Process -FilePath $unity -ArgumentList $unityArgs -Wait -PassThru -NoNewWindow
+          Select-String -Path $log -Pattern 'error CS\d+|Build Finished, Result' | ForEach-Object { $_.Line }
+          exit $p.ExitCode
+
+      - name: Publish to itch.io
+        run: |
+          $butler = (Get-Command butler -ErrorAction SilentlyContinue).Source ?? "$env:APPDATA\itch\apps\butler\butler.exe"
+          & $butler push $env:BUILD_DIR $env:ITCH_TARGET --userversion "${{ github.run_number }}"
+          exit $LASTEXITCODE

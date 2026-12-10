@@ -1,11 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Security.Cryptography;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using UnityEngine.Timeline;
 
 public class Dice : MonoBehaviour
 {
@@ -23,6 +19,7 @@ public class Dice : MonoBehaviour
     public DiceType diceType;
 
     protected bool rolling;
+    AudioClip hover;
 
     public void Roll(System.Action rollCallback)
     {
@@ -96,6 +93,9 @@ public class Dice : MonoBehaviour
 
     public void OnHover()
     {
+        if(hoverTimeout < 0.01f)
+            AudioManager.Instance.PlayOneShot(hover);
+
         hoverTimeout = 0.1f;
     }
 
@@ -120,6 +120,8 @@ public class Dice : MonoBehaviour
         GameManager.Instance.dices.Add(this);
         renderer.sprite = diceType.faces[0].sprite;
         currentFace = diceType.faces[0];
+
+        hover = Resources.Load<AudioClip>("DiceHover");
     }
 
     void OnDestroy()
