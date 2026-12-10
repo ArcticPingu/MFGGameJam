@@ -42,6 +42,7 @@ public class TransitionManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        onComplete.Invoke();
+        if(onComplete != null)
+            onComplete.Invoke();
     }
 }

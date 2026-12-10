@@ -11,6 +11,8 @@ public class Floating : MonoBehaviour
     float offset;
     public float speed;
 
+    public bool horizontal;
+
 
     void Start()
     {
@@ -18,8 +20,8 @@ public class Floating : MonoBehaviour
 
         if(auto)
         {
-            swayHigh = rectTransform.anchoredPosition.y + maxdelta;
-            swayLow = rectTransform.anchoredPosition.y - maxdelta;
+            swayHigh = horizontal ? (rectTransform.anchoredPosition.x + maxdelta): (rectTransform.anchoredPosition.y + maxdelta);
+            swayLow = horizontal ? (rectTransform.anchoredPosition.x - maxdelta) : (rectTransform.anchoredPosition.y - maxdelta);
         }
 
         offset = Random.Range(0,1f);
@@ -36,7 +38,10 @@ public class Floating : MonoBehaviour
 
         Vector2 pos = rectTransform.anchoredPosition;
 
-        pos.y = Mathf.Lerp(pos.y, target, Time.deltaTime * 4);
+        if(horizontal)
+            pos.x = Mathf.Lerp(pos.x, target, Time.deltaTime * 4);
+        else
+            pos.y = Mathf.Lerp(pos.y, target, Time.deltaTime * 4);
 
         rectTransform.anchoredPosition = pos;
     }

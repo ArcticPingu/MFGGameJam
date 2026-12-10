@@ -22,4 +22,4 @@ MonoBehaviour:
     - rid: 3539489758238474332
       type: {class: BunnyFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: 4408340214934424875, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
+        sprite: {fileID: -701759153272980197, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}

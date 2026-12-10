@@ -93,7 +93,7 @@ public class Dice : MonoBehaviour
 
     public void OnHover()
     {
-        if(hoverTimeout < 0.01f)
+        if(hoverTimeout < 0.01f && AudioManager.Instance != null)
             AudioManager.Instance.PlayOneShot(hover);
 
         hoverTimeout = 0.1f;

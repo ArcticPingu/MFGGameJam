@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     [Header("Areas")]
     public Collider2D StashArea;
     public Collider2D RollArea;
+    public Collider2D divider;
     public List<Dice> dices;
     [SerializeField] TextMeshPro soulsText;
 
@@ -37,6 +38,7 @@ public class GameManager : MonoBehaviour
     public GameState state;
     bool soulsTextAnimation;
     int round;
+    public GameObject[] startDice;
 
     
     [ContextMenu("Play Round")]
@@ -61,7 +63,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        AudioManager.Instance.FadeInSong(clip);
+        foreach (var item in startDice)
+        {
+            AddNewDice(item);
+        }
+
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.FadeInSong(clip);
+            
         ChangeState(GameState.planing);
     }
 
@@ -80,7 +89,7 @@ public class GameManager : MonoBehaviour
             SpawnSoulsAdd(item.transform.position, item.Resolve());
         }
 
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(3);
         ChangeState(GameState.planing);
     }
 
@@ -102,12 +111,14 @@ public class GameManager : MonoBehaviour
                 SelectMaxDice(item);
             }
 
-            ui.ShowStartSymbol(selectedDice == 5);
+            ui.ShowStartSymbol(selectedDice == 5 || selectedDice >= dices.Count);
         }
         else if (state == GameState.rolling)
         {
             ui.ShowStartSymbol(false);
         }
+
+        divider.gameObject.SetActive(state == GameState.rolling);
 
         if(!soulsTextAnimation)
             soulsText.text = souls.ToString();
@@ -115,6 +126,8 @@ public class GameManager : MonoBehaviour
     
     void ChangeState(GameState newState)
     {
+        Debug.Log("ChangeState to" + newState); 
+
         switch (newState)
         {
             case GameState.planing: 
@@ -146,8 +159,10 @@ public class GameManager : MonoBehaviour
             if(i < wholeText.Length)
             {
                 soulsText.text += wholeText[i];
-                i++;
+                
             }
+
+            i++;
 
             yield return new WaitForSeconds(0.35f);
         }
@@ -184,5 +199,15 @@ public class GameManager : MonoBehaviour
     {
         GameObject go = Instantiate(soulsAdd, pos + new Vector2(0,0.7f), Quaternion.identity);
         go.GetComponent<FloatingSouls>().Init(val);
+    }
+
+    public void AddNewDice(GameObject dice)
+    {
+        Instantiate(dice, StashArea.transform.position, Quaternion.identity);
+    }
+
+    public void IntroDone()
+    {
+
     }
 }
