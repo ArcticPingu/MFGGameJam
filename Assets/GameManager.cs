@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class GameManager : MonoBehaviour
 {
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
     bool soulsTextAnimation;
     int round;
     public GameObject[] startDice;
+    public PlayableDirector director;
 
     
     [ContextMenu("Play Round")]
@@ -70,7 +72,7 @@ public class GameManager : MonoBehaviour
 
         if(AudioManager.Instance != null)
             AudioManager.Instance.FadeInSong(clip);
-            
+
         ChangeState(GameState.planing);
     }
 
@@ -164,7 +166,7 @@ public class GameManager : MonoBehaviour
 
             i++;
 
-            yield return new WaitForSeconds(0.35f);
+            yield return new WaitForSeconds(0.15f);
         }
 
         soulsTextAnimation = false;
@@ -208,6 +210,6 @@ public class GameManager : MonoBehaviour
 
     public void IntroDone()
     {
-
+        director.Play();
     }
 }

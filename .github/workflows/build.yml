@@ -19,7 +19,7 @@ jobs:
     env:
       UNITY_EDITORS_DIR: C:\Program Files\Unity\Hub\Editor
       BUILD_DIR: Builds/WebGL
-      ITCH_TARGET: arctic-pingu/mfgjamtest:webgl
+      ITCH_TARGET: arctic-pingu/mfgjam:webgl
 
     steps:
       - uses: actions/checkout@v4
