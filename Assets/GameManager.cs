@@ -32,8 +32,10 @@ public class GameManager : MonoBehaviour
     public AudioClip clip;    
     public enum GameState
     {
+        intro,
         planing,
-        rolling
+        rolling,
+        reward
     }
 
     public GameState state;
@@ -69,11 +71,6 @@ public class GameManager : MonoBehaviour
         {
             AddNewDice(item);
         }
-
-        if(AudioManager.Instance != null)
-            AudioManager.Instance.FadeInSong(clip);
-
-        ChangeState(GameState.planing);
     }
 
     int doneRolls;
@@ -92,7 +89,11 @@ public class GameManager : MonoBehaviour
         }
 
         yield return new WaitForSeconds(3);
-        ChangeState(GameState.planing);
+
+        if(round >= 3)
+            ChangeState(GameState.reward);
+        else
+            ChangeState(GameState.planing);
     }
 
     void Roll()
@@ -140,6 +141,10 @@ public class GameManager : MonoBehaviour
 
             case GameState.rolling: 
                     state = GameState.rolling;
+                break;
+            
+            case GameState.reward:
+                ui.ShowReward();
                 break;
 
             default:
@@ -211,5 +216,15 @@ public class GameManager : MonoBehaviour
     public void IntroDone()
     {
         director.Play();
+        ChangeState(GameState.planing);
+
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.FadeInSong(clip);
+    }
+
+    public void RewardSelected()
+    {
+        round = 0;
+        ChangeState(GameState.planing);
     }
 }

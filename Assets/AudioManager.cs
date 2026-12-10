@@ -22,6 +22,8 @@ public class AudioManager : MonoBehaviour
 
     public void FadeInSong(AudioClip clip)
     {
+        Debug.Log("Fade in" + clip);
+        
         StartCoroutine(SongFadeIn(clip));
     }
 

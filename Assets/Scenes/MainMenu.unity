@@ -306,7 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6698113, g: 0.6698113, b: 0.6698113, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -502,6 +502,7 @@ MonoBehaviour:
   auto: 1
   maxdelta: 15
   speed: 0.1
+  horizontal: 0
 --- !u!1 &360155842
 GameObject:
   m_ObjectHideFlags: 0
@@ -557,10 +558,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.029387755
-    y: 0.029027576
-    width: 0.9404082
-    height: 0.94049346
+    x: 0.028618151
+    y: 0.029069766
+    width: 0.941946
+    height: 0.94186044
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1119,6 +1120,7 @@ MonoBehaviour:
   auto: 1
   maxdelta: 15
   speed: 0.1
+  horizontal: 0
 --- !u!1 &1327054394
 GameObject:
   m_ObjectHideFlags: 0
@@ -1431,7 +1433,7 @@ AudioSource:
   m_GameObject: {fileID: 1909913942}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -995631116944811368, guid: 66138713fc8958d448af1f4d7c8ec51c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1528,7 +1530,7 @@ AudioSource:
   m_GameObject: {fileID: 1909913942}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -4555279120477641875, guid: 66138713fc8958d448af1f4d7c8ec51c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

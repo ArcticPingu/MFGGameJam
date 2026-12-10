@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
     public StartSymbol startSymbol;
     public InfoPanel infoPanel;
+    public NewDicePanel[] rewards;
     
     public void ShowStartSymbol(bool value)
     {
@@ -14,5 +16,22 @@ public class UIManager : MonoBehaviour
     {
         if(GameManager.Instance.state == GameManager.GameState.planing)
             infoPanel.ShowInfo(dice.diceType.diceName, dice.diceType.description, dice.gameObject.GetEntityId());
+    }
+
+    public void ShowReward()
+    {
+        foreach (var item in rewards)
+        {
+            item.PopulateRandomDice();
+            item.SetActive(true);
+        }
+    }
+
+    internal void HideReward()
+    {
+        foreach (var item in rewards)
+        {
+            item.SetActive(false);
+        }
     }
 }

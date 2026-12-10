@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f325893a4ec11d046a210cbb16411e12, type: 3}
   m_Name: Bunny
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
-  diceName: Normal Dice
-  description: Add a random number from 0 to 6
+  diceName: Bunny
+  description: Dashes around and doubles every die it hits.
   faces:
   - rid: 3539489758238474332
   references:
