@@ -3876,7 +3876,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 133.33333, y: -225}
+  m_AnchoredPosition: {x: 133.33331, y: -225}
   m_SizeDelta: {x: 194.8, y: 277.71}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1071845637
@@ -7217,7 +7217,7 @@ PlayableDirector:
   m_InitialState: 1
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
-  m_InitialTime: 16
+  m_InitialTime: 0
   m_SceneBindings:
   - key: {fileID: -3429728109958092279, guid: dea2412bc21bfad4893a56bc021e8996, type: 2}
     value: {fileID: 754939184}
