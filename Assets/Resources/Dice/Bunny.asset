@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bunny
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Bunny
-  description: Dashes around and doubles every die it hits.
+  description: 'Dashes around and doubles every die it hits. [Animal]'
   faces:
   - rid: 3539489758238474332
   references:
@@ -23,3 +23,4 @@ MonoBehaviour:
       type: {class: BunnyFace, ns: , asm: Assembly-CSharp}
       data:
         sprite: {fileID: -701759153272980197, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []

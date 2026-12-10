@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -29,7 +30,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshPro soulsText;
 
     public GameObject soulsAdd;
-    public AudioClip clip;    
+    public GamePlaySong clip;    
     public enum GameState
     {
         intro,
@@ -43,6 +44,10 @@ public class GameManager : MonoBehaviour
     int round;
     public GameObject[] startDice;
     public PlayableDirector director;
+    public BossManager bossManager;
+
+    [Header("Dice")]
+    public int bloodMult = 1;
 
     
     [ContextMenu("Play Round")]
@@ -144,12 +149,26 @@ public class GameManager : MonoBehaviour
                 break;
             
             case GameState.reward:
-                ui.ShowReward();
+                if(bossManager.IncrementRound())
+                {
+                    ui.ShowReward();
+                }
+                else
+                {
+                    ui.blocker.gameObject.SetActive(true);
+                    StartCoroutine(LoadRetry());
+                }
                 break;
 
             default:
                 break;
         }
+    }
+
+    IEnumerator LoadRetry()
+    {
+        yield return new WaitForSeconds(1);
+        SceneManager.LoadScene("Retry");
     }
 
     IEnumerator ShowRoundNumber()

@@ -135,6 +135,14 @@ public class Dice : MonoBehaviour
     {
         outputFunctions.Add(func);
     }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(!collision.collider.gameObject.CompareTag("dice") || GameManager.Instance.state != GameManager.GameState.rolling)
+            return;
+        
+        currentFace.onCollision(collision.collider.GetComponent<Dice>());
+    }
 }
 
 [System.Serializable]
@@ -143,4 +151,11 @@ public abstract class DiceFace
     public Sprite sprite;
     public abstract int Value();
     public abstract int onCollision(Dice dice);
+
+    public List<string> tags;
+
+    public bool IsOfType(string tag)
+    {
+        return tags.Contains(tag);
+    }
 }

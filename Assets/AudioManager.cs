@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -16,47 +17,83 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public AudioSource source;
+    public AudioSource goodSource;
+    public AudioSource badSource;
+    public float goodTarget;
+    public float badTarget;
+
     public AudioSource sfxSource;
 
-
-    public void FadeInSong(AudioClip clip)
+    public GamePlaySong currentSong;
+    public bool good;
+    public void FadeInSong(GamePlaySong song)
     {
-        Debug.Log("Fade in" + clip);
+        currentSong = song;
         
-        StartCoroutine(SongFadeIn(clip));
+        goodTarget = good ? 1 : 0;
+        badTarget = good ? 0 : 1;
     }
 
+    public void SetGood(bool isGood)
+    {
+        good = isGood;
+        goodTarget = good ? 1 : 0;
+        badTarget  = good ? 0 : 1;
+    }
     public void FadeOutMusic()
     {
-        StartCoroutine(SongFadeIn(null));
-    }
-
-    IEnumerator SongFadeIn(AudioClip clip)
-    {
-        while(source.volume > 0 )
-        {
-            source.volume -= Time.deltaTime;
-            yield return null;
-        }
-
-        source.clip = clip;
-
-        if(clip != null)
-        {
-            source.Play();
-
-            while(source.volume < 1 )
-            {
-                source.volume += Time.deltaTime;
-                yield return null;
-            }
-        }
-
+        goodTarget = 0;
+        badTarget = 0;
     }
 
     public void PlayOneShot(AudioClip clip)
     {
         sfxSource.PlayOneShot(clip);
     }
+
+    void Update()
+    {
+        if(currentSong.goodPart != goodSource.clip || currentSong.badPart != badSource.clip)
+        {
+            goodTarget = 0;
+            badTarget = 0;
+
+            if(goodSource.volume < 0.01f && badSource.volume < 0.01f)
+            {
+                goodSource.clip = currentSong.goodPart;
+                badSource.clip = currentSong.badPart;
+
+                double startTime = AudioSettings.dspTime + 0.1;
+                goodSource.PlayScheduled(startTime);
+                badSource.PlayScheduled(startTime);
+
+                SetGood(good);
+            }
+        }
+
+
+        if(Mathf.Abs(goodSource.volume - goodTarget) > 0.01f)
+        {
+            goodSource.volume = Mathf.MoveTowards(goodSource.volume, goodTarget, Time.deltaTime);
+        }
+
+        if(Mathf.Abs(badSource.volume - badTarget) > 0.01f)
+        {
+            badSource.volume = Mathf.MoveTowards(badSource.volume, badTarget, Time.deltaTime);
+        }
+
+        if (goodSource.isPlaying && badSource.isPlaying && Mathf.Abs(goodSource.timeSamples - badSource.timeSamples) > 1024)
+        {
+            badSource.timeSamples = goodSource.timeSamples;
+        }
+    }
+
+
+}
+
+[Serializable]
+public struct GamePlaySong
+{
+    public AudioClip goodPart;
+    public AudioClip badPart;
 }

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f325893a4ec11d046a210cbb16411e12, type: 3}
+  m_Name: Bloody
+  m_EditorClassIdentifier: Assembly-CSharp::DiceType
+  diceName: Bloody Dice
+  description: Adds a random number from 0 to 5 or 9. Every Animal Die it touches
+    is permanently deleted, and each deleted Animal Die permanently buffs all Blood
+    Dice with a *2 multiplier.
+  faces:
+  - rid: 3539489803939872852
+  - rid: 3539489803939872854
+  - rid: 3539489803939872855
+  - rid: 3539489803939872856
+  - rid: 3539489803939872857
+  - rid: 3539489803939872861
+  references:
+    version: 2
+    RefIds:
+    - rid: 3539489803939872852
+      type: {class: BloodFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -2109197190067593931, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 1
+    - rid: 3539489803939872854
+      type: {class: BloodFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -1949652513796932038, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 2
+    - rid: 3539489803939872855
+      type: {class: BloodFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 1152351999095066505, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 3
+    - rid: 3539489803939872856
+      type: {class: BloodFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -1958532590629878212, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 4
+    - rid: 3539489803939872857
+      type: {class: BloodFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -785224849216842264, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 5
+    - rid: 3539489803939872861
+      type: {class: BloodFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -3886401568100121626, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 9

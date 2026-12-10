@@ -3438,6 +3438,7 @@ GameObject:
   - component: {fileID: 963021180}
   - component: {fileID: 963021181}
   - component: {fileID: 963021182}
+  - component: {fileID: 963021183}
   m_Layer: 0
   m_Name: _________ GameManager __________
   m_TagString: Untagged
@@ -3480,13 +3481,17 @@ MonoBehaviour:
   dices: []
   soulsText: {fileID: 1035707705}
   soulsAdd: {fileID: 3416322608712556512, guid: ca33d618ef5d1df49a5f4761db2aa3b2, type: 3}
-  clip: {fileID: 8300000, guid: 7d244c8e31624f745953dc88336b277b, type: 3}
+  clip:
+    goodPart: {fileID: 8300000, guid: 7d244c8e31624f745953dc88336b277b, type: 3}
+    badPart: {fileID: 8300000, guid: 9cd30ec161a862540856759526830f43, type: 3}
   state: 0
   startDice:
   - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
   - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
   - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
   director: {fileID: 2112226560}
+  bossManager: {fileID: 963021183}
+  bloodMult: 1
 --- !u!114 &963021182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3517,6 +3522,27 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &963021183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963021179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 230dd756c5339484fb8e92e2f11ea919, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  bossRounds: 0
+  bossID: 0
+  bossName: {fileID: 1203740516}
+  bossImage: {fileID: 0}
+  bossSouls: {fileID: 1618439843}
+  bosses:
+  - bossName: Julius
+    bossSouls: 10000
+    bossSprite: {fileID: 0}
 --- !u!1 &1035707704
 GameObject:
   m_ObjectHideFlags: 0
@@ -4544,6 +4570,7 @@ MonoBehaviour:
   - {fileID: 1071845637}
   - {fileID: 1187901766}
   - {fileID: 492267395}
+  blocker: {fileID: 754939186}
 --- !u!1 &1261998255
 GameObject:
   m_ObjectHideFlags: 0
@@ -7217,7 +7244,7 @@ PlayableDirector:
   m_InitialState: 1
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
-  m_InitialTime: 0
+  m_InitialTime: 15
   m_SceneBindings:
   - key: {fileID: -3429728109958092279, guid: dea2412bc21bfad4893a56bc021e8996, type: 2}
     value: {fileID: 754939184}
