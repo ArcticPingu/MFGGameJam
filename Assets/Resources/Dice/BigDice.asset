@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f325893a4ec11d046a210cbb16411e12, type: 3}
+  m_Name: BigDice
+  m_EditorClassIdentifier: Assembly-CSharp::DiceType
+  diceName: BIG Dice
+  description: Add a random from 10, 20, 30, 40, 50, 60
+  faces:
+  - rid: 3539489756730097754
+  - rid: 3539489756730097755
+  - rid: 3539489756730097756
+  - rid: 3539489756730097757
+  - rid: 3539489803939872875
+  - rid: 3539489756730097759
+  references:
+    version: 2
+    RefIds:
+    - rid: 3539489756730097754
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 781872912536410766, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 10
+        collisionEvent: 0
+    - rid: 3539489756730097755
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 6943708847651717805, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 20
+        collisionEvent: 0
+    - rid: 3539489756730097756
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 3924829067793272572, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 30
+        collisionEvent: 0
+    - rid: 3539489756730097757
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 7343785777249433467, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 40
+        collisionEvent: 0
+    - rid: 3539489756730097759
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 5217218453064752620, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 60
+        collisionEvent: 0
+    - rid: 3539489803939872875
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 729370150870425167, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        number: 50
+        collisionEvent: 0

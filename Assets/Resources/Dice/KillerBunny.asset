@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f325893a4ec11d046a210cbb16411e12, type: 3}
+  m_Name: KillerBunny
+  m_EditorClassIdentifier: Assembly-CSharp::DiceType
+  diceName: Killer Bunny
+  description: 'Dashes around and temporarily disables every die it hits for the
+    current round. Has a 50% chance to duplicate itself at the end of the round.
+    [Animal]'
+  faces:
+  - rid: 3539489803939872876
+  - rid: 3539489756730097755
+  - rid: 3539489756730097756
+  - rid: 3539489756730097757
+  - rid: 3539489756730097758
+  - rid: 3539489756730097759
+  references:
+    version: 2
+    RefIds:
+    - rid: 3539489756730097755
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 1832066072307506442, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
+        tags: []
+        number: 2
+        collisionEvent: 0
+    - rid: 3539489756730097756
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 2869745574704252756, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
+        tags: []
+        number: 3
+        collisionEvent: 0
+    - rid: 3539489756730097757
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -4442912849199145716, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
+        tags: []
+        number: 4
+        collisionEvent: 0
+    - rid: 3539489756730097758
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 7710977651213055604, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
+        tags: []
+        number: 5
+        collisionEvent: 0
+    - rid: 3539489756730097759
+      type: {class: NumericFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -3998774416667247607, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
+        tags: []
+        number: 6
+        collisionEvent: 0
+    - rid: 3539489803939872876
+      type: {class: BunnyFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 2114387567971805844, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []

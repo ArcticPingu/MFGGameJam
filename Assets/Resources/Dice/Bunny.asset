@@ -23,4 +23,5 @@ MonoBehaviour:
       type: {class: BunnyFace, ns: , asm: Assembly-CSharp}
       data:
         sprite: {fileID: -701759153272980197, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
-        tags: []
+        tags:
+        - animal

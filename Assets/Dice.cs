@@ -20,6 +20,8 @@ public class Dice : MonoBehaviour
 
     protected bool rolling;
     AudioClip hover;
+    [SerializeField] bool disabled;
+
 
     public void Roll(System.Action rollCallback)
     {
@@ -38,6 +40,13 @@ public class Dice : MonoBehaviour
 
     public double Resolve()
     {
+        if(disabled)
+        {
+            renderer.color = new Color(1,1,1);
+            rb.constraints = RigidbodyConstraints2D.None;
+            return 0;
+        }
+
         double value = currentFace.Value();
 
         foreach (var item in outputFunctions)
@@ -49,7 +58,7 @@ public class Dice : MonoBehaviour
         }
 
         outputFunctions.Clear();
-
+        
         return value;
     }
 
@@ -143,6 +152,13 @@ public class Dice : MonoBehaviour
         
         currentFace.onCollision(collision.collider.GetComponent<Dice>());
     }
+
+    public void DisableTillRoundEnd()
+    {
+        disabled = true;
+        renderer.color = new Color(1,1,1,0.3f);
+        rb.constraints = RigidbodyConstraints2D.FreezeAll;
+    }
 }
 
 [System.Serializable]
@@ -151,6 +167,7 @@ public abstract class DiceFace
     public Sprite sprite;
     public abstract int Value();
     public abstract int onCollision(Dice dice);
+    public virtual void ResolveEvent(Dice dice) {}
 
     public List<string> tags;
 

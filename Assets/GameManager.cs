@@ -177,10 +177,16 @@ public class GameManager : MonoBehaviour
 
         soulsText.text = "";
 
-        string wholeText = "Round " + round;
+        int roundsLeft = 10 - (round + 3 * bossManager.bossRounds);
+
+        string wholeText = "";
+
+        if(roundsLeft == 1 ) wholeText = roundsLeft + " Round Left";
+        else wholeText = roundsLeft + " Rounds Left";
+
         int i = 0;
 
-        while(i < 10)
+        while(i < 20)
         {   
             if(i < wholeText.Length)
             {
@@ -190,8 +196,10 @@ public class GameManager : MonoBehaviour
 
             i++;
 
-            yield return new WaitForSeconds(0.15f);
+            yield return new WaitForSeconds(0.09f);
         }
+
+        yield return new WaitForSeconds(2);
 
         soulsTextAnimation = false;
     }
