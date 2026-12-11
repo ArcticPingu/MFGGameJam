@@ -26,14 +26,27 @@ public class AudioManager : MonoBehaviour
 
     public GamePlaySong currentSong;
     public bool good;
-    public void FadeInSong(GamePlaySong song)
+    public void FadeInSong(GamePlaySong song, float delay = 0)
     {
         currentSong = song;
-        
+
+        if(delay > 0)
+        {
+            StartCoroutine(Delay(delay));
+        }
+        else
+        {
+            goodTarget = good ? 1 : 0;
+            badTarget = good ? 0 : 1;
+        }
+    }
+    IEnumerator Delay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
         goodTarget = good ? 1 : 0;
         badTarget = good ? 0 : 1;
     }
-
     public void SetGood(bool isGood)
     {
         good = isGood;

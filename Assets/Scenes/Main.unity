@@ -1839,10 +1839,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.034705408
-    y: 0.034433287
-    width: 0.92978203
-    height: 0.9296987
+    x: 0.03548387
+    y: 0.03581662
+    width: 0.92903227
+    height: 0.9283668
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -4155,6 +4155,16 @@ MonoBehaviour:
     winOutro: {fileID: 8300000, guid: 18710c62c9eb80d49b4fb886ed44803d, type: 3}
   - bossName: "Nj\xF6nn"
     bossSouls: 100000
+    bossPhrase: <+char><-fade d=0.5>How did you manage to defeat him?!</+char>
+    intro: {fileID: 8300000, guid: c342e517842c74b40b0e0e15f12f517f, type: 3}
+    winOutro: {fileID: 8300000, guid: 8358e2d43665ced4db7e2f85433418fe, type: 3}
+  - bossName: "Bj\xF8rnst\xE4rm "
+    bossSouls: 1000000000
+    bossPhrase: "<+char><-fade d=0.5>Come for more, haven\u2019t you had enough?!</+char>"
+    intro: {fileID: 0}
+    winOutro: {fileID: 0}
+  - bossName: "Bj\xF8rnst\xE4rm "
+    bossSouls: 1000000000
     bossPhrase: <+char><-fade d=0.5>How did you manage to defeat him?!</+char>
     intro: {fileID: 8300000, guid: c342e517842c74b40b0e0e15f12f517f, type: 3}
     winOutro: {fileID: 8300000, guid: 8358e2d43665ced4db7e2f85433418fe, type: 3}
