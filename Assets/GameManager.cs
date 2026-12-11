@@ -303,7 +303,7 @@ public class GameManager : MonoBehaviour
 
     public void UpgrateDice()
     {
-        ChangeState(GameState.planing);
+        ChangeState(GameState.upgrade);
     }
 
     void DiceSafety()

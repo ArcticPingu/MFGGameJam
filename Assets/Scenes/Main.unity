@@ -4153,6 +4153,11 @@ MonoBehaviour:
     bossPhrase: <+char><-fade d=0.5>Alea iacta est</+char>
     intro: {fileID: 8300000, guid: a65e880346189b840bf640b9bb37603c, type: 3}
     winOutro: {fileID: 8300000, guid: 18710c62c9eb80d49b4fb886ed44803d, type: 3}
+  - bossName: "Nj\xF6nn"
+    bossSouls: 100000
+    bossPhrase: <+char><-fade d=0.5>How did you manage to defeat him?!</+char>
+    intro: {fileID: 8300000, guid: c342e517842c74b40b0e0e15f12f517f, type: 3}
+    winOutro: {fileID: 8300000, guid: 8358e2d43665ced4db7e2f85433418fe, type: 3}
   candle: {fileID: 624303086}
 --- !u!82 &963021184
 AudioSource:
@@ -5433,7 +5438,7 @@ MonoBehaviour:
     and your life is simply a
     game to <shake minx=1 maxx=1 miny=0 maxy=2><color=red>them</color></>.'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 42c6c2bb5cd4a3949904bf5f13942c5d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8afb0b7548ee8a84aa136156985cee08, type: 2}
   m_sharedMaterial: {fileID: -3826969871789552662, guid: 42c6c2bb5cd4a3949904bf5f13942c5d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -5500,7 +5505,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1291058810
