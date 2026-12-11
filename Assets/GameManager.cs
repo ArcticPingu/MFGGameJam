@@ -50,7 +50,6 @@ public class GameManager : MonoBehaviour
     bool soulsTextAnimation;
     int round;
     public GameObject[] startDice;
-    public PlayableDirector director;
     public BossManager bossManager;
     public Collider2D totalBounds;
 
@@ -281,7 +280,7 @@ public class GameManager : MonoBehaviour
 
     public void IntroDone()
     {
-        director.Play();
+        bossManager.StartFirstBoss();
         ChangeState(GameState.planing);
 
         if(AudioManager.Instance != null)
