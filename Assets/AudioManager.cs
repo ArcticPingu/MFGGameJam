@@ -82,9 +82,14 @@ public class AudioManager : MonoBehaviour
             badSource.volume = Mathf.MoveTowards(badSource.volume, badTarget, Time.deltaTime);
         }
 
-        if (goodSource.isPlaying && badSource.isPlaying && Mathf.Abs(goodSource.timeSamples - badSource.timeSamples) > 1024)
+        if (goodSource.isPlaying && badSource.isPlaying && goodSource.clip != null && badSource.clip != null)
         {
-            badSource.timeSamples = goodSource.timeSamples;
+            long target = (long)goodSource.timeSamples * badSource.clip.frequency / goodSource.clip.frequency;
+
+            if (target >= 0 && target < badSource.clip.samples && Mathf.Abs((int)target - badSource.timeSamples) > 1024)
+            {
+                badSource.timeSamples = (int)target;
+            }
         }
     }
 

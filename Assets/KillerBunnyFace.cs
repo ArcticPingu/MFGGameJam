@@ -4,7 +4,7 @@ using UnityEngine;
 public class KillerBunnyFace : DiceFace
 {
     public int number;
-    public override int onCollision(Dice dice) 
+    public override double OnCollision(Dice dice) 
     { 
         dice.DisableTillRoundEnd();
         return 0;
@@ -14,11 +14,11 @@ public class KillerBunnyFace : DiceFace
     {
         if(Random.Range(0,3) == 0)
         {
-            GameManager.Instance.AddNewDice(dice.gameObject);
+            GameManager.Instance.AddNewDice(dice.gameObject, dice.transform.position);
         }
     }
 
-    public override int Value()
+    public override double Value()
     {
         return number;
     }

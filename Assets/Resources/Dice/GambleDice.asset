@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f325893a4ec11d046a210cbb16411e12, type: 3}
+  m_Name: GambleDice
+  m_EditorClassIdentifier: Assembly-CSharp::DiceType
+  diceName: Gamble Dice
+  description: Takes a random percent of youre total souls and either doubles them
+    or looses all of them.
+  faces:
+  - rid: 3539489816320671904
+  - rid: 3539489816320671905
+  references:
+    version: 2
+    RefIds:
+    - rid: 3539489816320671904
+      type: {class: GambleDiceFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -8762774220913493284, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        win: 1
+    - rid: 3539489816320671905
+      type: {class: GambleDiceFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 2493276702967807437, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        win: 0

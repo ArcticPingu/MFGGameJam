@@ -4,9 +4,12 @@ using UnityEngine;
 public class FloatingSouls : MonoBehaviour
 {
     public TextMeshPro soulsText;
+    public bool remove;
+    public float yTarget;
 
-    public void Init(double number)
+    public void Init(double number, float yTarget = 3.84f)
     {
+        this.yTarget = yTarget;
         soulsText.text = number.ToString();
         rect = GetComponent<RectTransform>();
         startPos = rect.anchoredPosition.y;
@@ -26,16 +29,14 @@ public class FloatingSouls : MonoBehaviour
         time += Time.deltaTime * speed;
 
         float t = Mathf.Clamp01(time);
-        float targetY = Mathf.Lerp(startPos, 3.84f, t * t * t * t);
-
-        // float targetY = Mathf.MoveTowards(startPos, 3.84f, time * Mathf.Abs(startPos - 3.84f));
+        float targetY = Mathf.Lerp(startPos, yTarget, t * t * t * t);
 
         rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, targetY);
 
         if(time >= 1)
         {
-            
-            GameManager.Instance.souls += value;
+            if(!remove)
+                GameManager.Instance.souls += value;
 
             gameObject.SetActive(false);
             Destroy(gameObject);

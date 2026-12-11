@@ -6,21 +6,20 @@ public class BouncyDice : Dice
 {
     [Header("Bouncy Vars")]
     public PhysicsMaterial2D material2D;
+    public bool rollFaces;
 
     void Awake()
     {
         GetComponent<Rigidbody2D>().sharedMaterial = material2D;
         GetComponent<Rigidbody2D>().mass = 5;
         GetComponent<Rigidbody2D>().angularDamping = 1000;
-
-
     }
 
     protected override IEnumerator RollAnimation(System.Action rollCallback)
     {
         rolling = true;
 
-        for (int i = 0; i < rollLength; i++)
+        for (int i = 0; i < rollLength + Random.Range(-2, 5); i++)
         {
             currentFace = diceType.faces[i % diceType.faces.Count];
             
@@ -31,7 +30,9 @@ public class BouncyDice : Dice
             Vector2 direction = new Vector2(Random.Range(-50f, 50f), Random.Range(-50f, 50f));
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             
-            rb.rotation = angle;
+            if(!disabled)
+                rb.rotation = angle;
+
             rb.linearVelocity = direction;
 
             yield return new WaitForSeconds(speedFactor); //  * Random.Range(0.7f, 1.3f)
@@ -49,6 +50,6 @@ public class BouncyDice : Dice
         Debug.Log("Dice Collision");
 
 
-        currentFace.onCollision(collision.collider.GetComponent<Dice>());
+        currentFace.OnCollision(collision.collider.GetComponent<Dice>());
     }
 }

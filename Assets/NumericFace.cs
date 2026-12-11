@@ -4,7 +4,7 @@ public class NumericFace : DiceFace
     public int number;
     public bool collisionEvent;
 
-    public override int onCollision(Dice dice) 
+    public override double OnCollision(Dice dice) 
     { 
         if(!collisionEvent)
             return 0;
@@ -12,7 +12,7 @@ public class NumericFace : DiceFace
         return number; 
     }
 
-    public override int Value()
+    public override double Value()
     {
         return number;
     }

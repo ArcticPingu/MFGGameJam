@@ -20,12 +20,17 @@ public class Dice : MonoBehaviour
 
     protected bool rolling;
     AudioClip hover;
-    [SerializeField] bool disabled;
-
-
+    [SerializeField] protected bool disabled;
+    System.Action rollCallbackSave;
+    bool saveUsed;
     public void Roll(System.Action rollCallback)
     {
         StopAllCoroutines();
+
+        rollCallbackSave = rollCallback;
+
+        currentFace.OnRollStart(this);
+
         StartCoroutine(RollAnimation(rollCallback));
     }
 
@@ -46,14 +51,13 @@ public class Dice : MonoBehaviour
             rb.constraints = RigidbodyConstraints2D.None;
             return 0;
         }
+        
+        currentFace.ResolveEvent(this);
 
         double value = currentFace.Value();
 
         foreach (var item in outputFunctions)
         {
-            Debug.Log(item);
-            Debug.Log(value + " / " + item.Invoke(value));
-
             value = item.Invoke(value);
         }
 
@@ -80,12 +84,15 @@ public class Dice : MonoBehaviour
             float slowDownFactor = Mathf.Pow((float)i/throwRollLength, rollLength / 5);
 
             rb.linearVelocity = new Vector2(Random.Range(-2f, 2f), Random.Range(-2f, 2f));
-            rb.angularVelocity = Random.Range(-60f, 60f);
+
+            if(!disabled)
+                rb.angularVelocity = Random.Range(-60f, 60f);
 
             yield return new WaitForSeconds(speedFactor + slowDownFactor); //  * Random.Range(0.7f, 1.3f)
         }
 
-        rollCallback.Invoke();
+        if(!saveUsed)
+            rollCallback.Invoke();
 
         rolling = false;
     }
@@ -150,7 +157,7 @@ public class Dice : MonoBehaviour
         if(!collision.collider.gameObject.CompareTag("dice") || GameManager.Instance.state != GameManager.GameState.rolling)
             return;
         
-        currentFace.onCollision(collision.collider.GetComponent<Dice>());
+        currentFace.OnCollision(collision.collider.GetComponent<Dice>());
     }
 
     public void DisableTillRoundEnd()
@@ -159,16 +166,28 @@ public class Dice : MonoBehaviour
         renderer.color = new Color(1,1,1,0.3f);
         rb.constraints = RigidbodyConstraints2D.FreezeAll;
     }
+
+    public void DestroyDice()
+    {
+        if(rolling)
+        {
+            saveUsed = true;
+            rollCallbackSave.Invoke();
+        }
+
+        gameObject.SetActive(false);
+        Object.Destroy(gameObject);
+    }
 }
 
 [System.Serializable]
 public abstract class DiceFace
 {
     public Sprite sprite;
-    public abstract int Value();
-    public abstract int onCollision(Dice dice);
+    public abstract double Value();
+    public abstract double OnCollision(Dice dice);
     public virtual void ResolveEvent(Dice dice) {}
-
+    public virtual void OnRollStart(Dice dice) {}
     public List<string> tags;
 
     public bool IsOfType(string tag)

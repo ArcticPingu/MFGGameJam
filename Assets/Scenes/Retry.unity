@@ -225,7 +225,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Start
+  m_text: RESTART
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c0ae143c864d5f842a253dcf4d0ab822, type: 2}
   m_sharedMaterial: {fileID: -3826969871789552662, guid: c0ae143c864d5f842a253dcf4d0ab822, type: 2}
@@ -337,7 +337,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b8b15660cddb464abdaca4451a7485e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  song: {fileID: 8300000, guid: 8117808bb8512a143a30c5e48691c898, type: 3}
+  song:
+    goodPart: {fileID: 0}
+    badPart: {fileID: 0}
 --- !u!114 &1426969541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,8 +661,8 @@ Camera:
   m_GameObject: {fileID: 2039135177}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -901,7 +903,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2102458218}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 

@@ -13,12 +13,13 @@ public class BossManager : MonoBehaviour
     public Image bossImage;
     public TextMeshProUGUI bossSouls;
 
-    
     [SerializeField] public List<Boss> bosses;
-
+    public Candle candle;
 
     void UpdateBossInfo(int id)
     {
+        bossID = id;
+        
         bossName.text = bosses[id].bossName;
 
         if(bosses[id].bossSprite != null)
@@ -30,6 +31,18 @@ public class BossManager : MonoBehaviour
     public bool IncrementRound()
     {
         bossRounds++;
+
+        if(bossRounds == 2 && GameManager.Instance.souls < bosses[bossID].bossSouls)
+        {
+            if(AudioManager.Instance != null)
+                AudioManager.Instance.SetGood(false);
+
+            candle.bad = true;
+        }
+        else
+        {
+            candle.bad = false;
+        }
 
         if(bossRounds < 3)
             return true;

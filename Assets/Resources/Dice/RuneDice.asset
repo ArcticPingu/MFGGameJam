@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f325893a4ec11d046a210cbb16411e12, type: 3}
+  m_Name: RuneDice
+  m_EditorClassIdentifier: Assembly-CSharp::DiceType
+  diceName: Runic Dice
+  description: 'Adds a random number between 1 and 6. Multiplies its score by the
+    number of other Rune Dice, whether they''re in the stash or on the field. [RUNE]'
+  faces:
+  - rid: 3539489816320671890
+  - rid: 3539489816320671891
+  - rid: 3539489816320671892
+  - rid: 3539489816320671893
+  - rid: 3539489816320671894
+  - rid: 3539489816320671895
+  references:
+    version: 2
+    RefIds:
+    - rid: 3539489816320671890
+      type: {class: RuneFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -8458839685720555124, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags:
+        - rune
+        number: 1
+    - rid: 3539489816320671891
+      type: {class: RuneFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 8552540112958770368, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags:
+        - rune
+        number: 2
+    - rid: 3539489816320671892
+      type: {class: RuneFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -1310780584219161514, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags:
+        - rune
+        number: 3
+    - rid: 3539489816320671893
+      type: {class: RuneFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: 5883645536030882410, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags:
+        - rune
+        number: 4
+    - rid: 3539489816320671894
+      type: {class: RuneFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -7952047263122309466, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags:
+        - rune
+        number: 5
+    - rid: 3539489816320671895
+      type: {class: RuneFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -6434813925510431312, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags:
+        - rune
+        number: 6

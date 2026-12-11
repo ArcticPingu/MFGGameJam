@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -30,6 +31,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshPro soulsText;
 
     public GameObject soulsAdd;
+    public GameObject soulsRemove;
+
     public GamePlaySong clip;    
     public enum GameState
     {
@@ -119,7 +122,7 @@ public class GameManager : MonoBehaviour
                 SelectMaxDice(item);
             }
 
-            ui.ShowStartSymbol(selectedDice == 5 || selectedDice >= dices.Count);
+            ui.ShowStartSymbol(selectedDice() == 5 || selectedDice() >= dices.Count);
         }
         else if (state == GameState.rolling)
         {
@@ -204,17 +207,29 @@ public class GameManager : MonoBehaviour
         soulsTextAnimation = false;
     }
 
-    int selectedDice;
+    public List<Dice> GetDiceInStash()
+    {
+        return dices.FindAll(x => StashArea.OverlapPoint(x.transform.position));
+    }
+
+    public List<Dice> GetDiceInPlay()
+    {
+        return dices.FindAll(x => RollArea.OverlapPoint(x.transform.position));
+    }
+
+    int selectedDice()
+    {
+        return dices.Count(x => x.selected == true); 
+    }
     void SelectMaxDice(Dice dice)
     {
         if(RollArea.OverlapPoint(dice.rb.transform.position))
         {
-            if(selectedDice < 5 && !dice.selected)
+            if(selectedDice() < 5 && !dice.selected)
             {
                 dice.selected = true;
-                selectedDice += 1;
             }
-            else if(selectedDice >= 5 && !dice.selected && dice.dragTimeout < 0.2f)
+            else if(selectedDice() >= 5 && !dice.selected && dice.dragTimeout < 0.2f)
             {
                 dice.rb.linearVelocity = (StashArea.transform.position - dice.transform.position) * 5;
             }
@@ -224,7 +239,6 @@ public class GameManager : MonoBehaviour
             if(dice.selected)
             {
                 dice.selected = false;
-                selectedDice -= 1;
             }
         }
     }
@@ -235,9 +249,11 @@ public class GameManager : MonoBehaviour
         go.GetComponent<FloatingSouls>().Init(val);
     }
 
-    public void AddNewDice(GameObject dice)
+    public void AddNewDice(GameObject dice, Vector2? overridePos = null)
     {
-        Instantiate(dice, StashArea.transform.position, Quaternion.identity);
+        Vector2 pos = (overridePos == null) ? StashArea.transform.position : overridePos.Value;
+
+        Instantiate(dice, pos, Quaternion.identity);
     }
 
     public void IntroDone()
@@ -253,5 +269,13 @@ public class GameManager : MonoBehaviour
     {
         round = 0;
         ChangeState(GameState.planing);
+    }
+
+    public void TakeSouls(Vector2 pos, double val)
+    {
+        souls -= val;
+
+        GameObject go = Instantiate(soulsRemove, new Vector2(pos.x,3.84f), Quaternion.identity);
+        go.GetComponent<FloatingSouls>().Init(val, pos.y);
     }
 }
