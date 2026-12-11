@@ -96,6 +96,13 @@ public class Dice : MonoBehaviour
     {
         rolling = true;
 
+        if (diceType == null || diceType.faces.Count == 0)
+        {
+            Debug.LogError($"{name}: DiceType has no faces", this);
+            rolling = false;
+            yield break;
+        }
+
         int throwRollLength = (int)(rollLength * Random.Range(0.7f, 1.3f));
 
         for (int i = 0; i < throwRollLength; i++)

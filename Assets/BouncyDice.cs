@@ -19,6 +19,13 @@ public class BouncyDice : Dice
     {
         rolling = true;
 
+        if (diceType == null || diceType.faces.Count == 0)
+        {
+            Debug.LogError($"{name}: DiceType has no faces", this);
+            rolling = false;
+            yield break;
+        }
+
         for (int i = 0; i < rollLength + Random.Range(-2, 5); i++)
         {
             currentFace = diceType.faces[i % diceType.faces.Count];
