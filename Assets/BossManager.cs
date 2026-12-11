@@ -51,7 +51,7 @@ public class BossManager : MonoBehaviour
             candle.bad = false;
         }
 
-        if(bossRounds < 4)
+        if(bossRounds < 5)
             return true;
 
 

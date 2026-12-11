@@ -13,14 +13,14 @@ public class Dice : MonoBehaviour
 
     public bool selected;
 
-    [SerializeField] protected SpriteRenderer renderer;
+    [SerializeField] public SpriteRenderer renderer;
     public Rigidbody2D rb;
 
     public DiceType diceType;
 
     protected bool rolling;
     AudioClip hover;
-    [SerializeField] protected bool disabled;
+    [SerializeField] public bool disabled;
     System.Action rollCallbackSave;
     bool saveUsed;
 
@@ -33,6 +33,9 @@ public class Dice : MonoBehaviour
     public int addResolve = 1;
 
     public double wouldBeResolve;
+
+    public AudioClip[] rollSoundEffect;
+
 
     public void Roll(System.Action rollCallback)
     {
@@ -119,6 +122,11 @@ public class Dice : MonoBehaviour
             if(!disabled)
                 rb.angularVelocity = Random.Range(-60f, 60f);
 
+            if(rollSoundEffect.Length > 0 && AudioManager.Instance != null && !disabled)
+            {
+                AudioManager.Instance.PlayControlledOneshot(rollSoundEffect[Random.Range(0,rollSoundEffect.Length)], Random.Range(0.6f,1f), 0.1f);
+            }
+
             yield return new WaitForSeconds(speedFactor + slowDownFactor); //  * Random.Range(0.7f, 1.3f)
         }
 
@@ -139,7 +147,7 @@ public class Dice : MonoBehaviour
 
         if(GameManager.Instance.state == GameManager.GameState.upgrade)
         {
-            GameManager.Instance.UpgrateDice();
+            GameManager.Instance.UpgratedDice();
             upgraded = true;
             GetComponent<SpriteLocaShine>().shiny = true;
         }

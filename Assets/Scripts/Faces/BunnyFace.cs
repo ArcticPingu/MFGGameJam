@@ -6,7 +6,7 @@ public class BunnyFace : DiceFace
     List<Dice> resolceAddedDice = new();
     public override double OnCollision(Dice dice, Dice ownDice) 
     { 
-        dice.AddOutputFunction(v => v * 2);
+        dice.AddOutputFunction(v => v * 1.3f);
 
         if(!resolceAddedDice.Contains(dice) && ownDice.upgraded)
             dice.addResolve += 1;

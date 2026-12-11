@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -28,33 +29,41 @@ public class AudioManager : MonoBehaviour
     public bool good;
     public void FadeInSong(GamePlaySong song, float delay = 0)
     {
-        currentSong = song;
+        Debug.Log("FadeIn");
 
         if(delay > 0)
         {
-            StartCoroutine(Delay(delay));
+            StartCoroutine(Delay(delay, song));
         }
         else
         {
+            currentSong = song;
             goodTarget = good ? 1 : 0;
             badTarget = good ? 0 : 1;
         }
     }
-    IEnumerator Delay(float delay)
+    IEnumerator Delay(float delay, GamePlaySong song)
     {
         yield return new WaitForSeconds(delay);
+
+        Debug.Log("DelayFadeIn");
+
+        currentSong = song;
 
         goodTarget = good ? 1 : 0;
         badTarget = good ? 0 : 1;
     }
     public void SetGood(bool isGood)
     {
+        Debug.Log("SetGood");
+
         good = isGood;
         goodTarget = good ? 1 : 0;
         badTarget  = good ? 0 : 1;
     }
     public void FadeOutMusic()
     {
+        Debug.Log("FadeOut");
         goodTarget = 0;
         badTarget = 0;
     }
@@ -106,7 +115,40 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
+    
+    AudioSource[] pool = new AudioSource[80];
+    int next;
 
+    public void PlayControlledOneshot(AudioClip sound, float pitch, float volume)
+    {
+        AudioSource source = pool[next];
+        next = (next + 1) % pool.Length;
+
+        source.clip = sound;
+        source.pitch = pitch;
+        source.volume = volume;
+        source.Play();
+    }
+    
+
+    void Start()
+    {
+        CreatePool();
+    }
+
+
+    void CreatePool()
+    {
+        for (int i = 0; i < 80; i++)
+        {
+            GameObject soundObject = new GameObject("SFX_" + i);
+            soundObject.transform.parent = transform;
+
+            AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+
+            pool[i] = audioSource;
+        }
+    }
 
 }
 

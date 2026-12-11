@@ -42,6 +42,11 @@ public class BouncyDice : Dice
 
             rb.linearVelocity = direction;
 
+            if(rollSoundEffect.Length > 0 && AudioManager.Instance != null && !disabled)
+            {
+                AudioManager.Instance.PlayControlledOneshot(rollSoundEffect[Random.Range(0,rollSoundEffect.Length)], Random.Range(0.6f,1f), 0.1f);
+            }
+
             yield return new WaitForSeconds(speedFactor); //  * Random.Range(0.7f, 1.3f)
         }
 

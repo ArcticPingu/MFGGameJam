@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -13,7 +14,7 @@ public class GambleDiceFace : DiceFace
 
     public override double Value(Dice dice)
     {
-        return win ? soulsTook * 2 : soulsTook;
+        return win ? soulsTook * 2 : dice.upgraded ? soulsTook : 0;
     }
 
     public override void OnRollStart(Dice dice)

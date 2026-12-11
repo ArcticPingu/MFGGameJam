@@ -34,4 +34,10 @@ public class KillerBunnyFace : DiceFace
     {
         return number + stolenDice.Sum(x => x.wouldBeResolve);
     }
+
+    public override void OnRollStart(Dice dice)
+    {
+        stolenDice.Clear();
+    }
+
 }

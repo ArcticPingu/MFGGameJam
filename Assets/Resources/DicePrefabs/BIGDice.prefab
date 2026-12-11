@@ -154,6 +154,14 @@ MonoBehaviour:
   priority: 0
   glowTimeOut: 0
   upgraded: 0
+  addResolve: 1
+  wouldBeResolve: 0
+  rollSoundEffect:
+  - {fileID: 8300000, guid: fed89b2ea2819e9449d82e2fac0c030d, type: 3}
+  - {fileID: 8300000, guid: acdb1768964b7b04a9454f5b26da329f, type: 3}
+  - {fileID: 8300000, guid: 0439edd34a2d53e4da645dac63a41f96, type: 3}
+  - {fileID: 8300000, guid: a844af87711f9e14cabc8a1def5ad815, type: 3}
+  - {fileID: 8300000, guid: 0128d3db529bf50418758318ce9422b3, type: 3}
   currentFace:
     rid: -2
   references:

@@ -163,6 +163,17 @@ public class GameManager : MonoBehaviour
             case GameState.planing: 
                     round++;
                     StartCoroutine(ShowRoundNumber());
+
+                    foreach (var item in dices)
+                    {
+                        if(item.disabled)
+                        {
+                            item.renderer.color = new Color(1,1,1);
+                            item.rb.constraints = RigidbodyConstraints2D.None;
+                            item.disabled = false;
+                        }
+                    }
+
                     state = GameState.planing;
                 break;
 
@@ -202,7 +213,7 @@ public class GameManager : MonoBehaviour
 
         soulsText.text = "";
 
-        int roundsLeft = 12 - (round + 3 * bossManager.bossRounds);
+        int roundsLeft = 13 - (round + 3 * bossManager.bossRounds);
 
         string wholeText = "";
 
@@ -273,9 +284,17 @@ public class GameManager : MonoBehaviour
 
     public void AddNewDice(GameObject dice, Vector2? overridePos = null)
     {
-        Vector2 pos = (overridePos == null) ? StashArea.transform.position : overridePos.Value;
+        StartCoroutine(WaitForPlanningStart(dice, overridePos));
+    }
 
+    IEnumerator WaitForPlanningStart(GameObject dice, Vector2? overridePos = null)
+    {
+        yield return new WaitUntil(() => state == GameState.planing);
+
+        Vector2 pos = (overridePos == null) ? StashArea.transform.position : overridePos.Value;
         Instantiate(dice, pos, Quaternion.identity);
+
+        dice.GetComponent<Dice>().selected = false;
     }
 
     public void IntroDone()
@@ -301,10 +320,16 @@ public class GameManager : MonoBehaviour
         go.GetComponent<FloatingSouls>().Init(val, pos.y);
     }
 
+    public void UpgratedDice()
+    {
+        ChangeState(GameState.planing);
+    }
+
     public void UpgrateDice()
     {
         ChangeState(GameState.upgrade);
     }
+
 
     void DiceSafety()
     {

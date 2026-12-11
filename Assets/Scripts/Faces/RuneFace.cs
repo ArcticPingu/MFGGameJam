@@ -12,12 +12,12 @@ public class RuneFace : DiceFace
 
     public override double Value(Dice dice)
     {
-        return number * (GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune")) - 1);
+        return number * GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune"));
     }
 
     public override void OnRollStart(Dice dice)
     {
-        GameManager.Instance.dices.ForEach(x => x.AddOutputFunction(x => x * GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune"))));
+        if(dice.upgraded) GameManager.Instance.dices.ForEach(x => x.AddOutputFunction(x => x * GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune"))));
     }
 
 }
