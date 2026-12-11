@@ -10,7 +10,7 @@ public class DiceRaycaster : MonoBehaviour
 
     void Update()
     {
-        if(GameManager.Instance.state != GameManager.GameState.planing)
+        if(GameManager.Instance.state != GameManager.GameState.planing && GameManager.Instance.state != GameManager.GameState.upgrade)
             return;
 
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
@@ -40,7 +40,7 @@ public class DiceRaycaster : MonoBehaviour
         if(hoveringDice != null)
         {
             GameManager.Instance.ui.ShowInfo(hoveringDice);
-            hoveringDice.OnHover();
+            hoveringDice.OnHover(GameManager.Instance.state == GameManager.GameState.upgrade);
         }
             
     }

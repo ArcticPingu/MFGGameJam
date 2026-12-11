@@ -7,5 +7,7 @@ public class DiceType : ScriptableObject
     public string diceName;
     public string description;
 
+    public string upgradedDescription;
+
     [SerializeReference, SubclassSelector] public List<DiceFace> faces = new List<DiceFace>();
 }

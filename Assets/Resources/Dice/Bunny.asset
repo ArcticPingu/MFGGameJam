@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Bunny
   description: 'Dashes around and doubles every die it hits. [ANIMAL]'
+  upgradedDescription: Every hit die will activate its effect ones more at the end
+    of the round.
   faces:
   - rid: 3539489758238474332
   references:
@@ -25,3 +27,4 @@ MonoBehaviour:
         sprite: {fileID: -701759153272980197, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1

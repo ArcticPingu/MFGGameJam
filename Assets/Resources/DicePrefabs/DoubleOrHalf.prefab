@@ -289,6 +289,7 @@ GameObject:
   - component: {fileID: 8947175164070816101}
   - component: {fileID: 2105333886468000508}
   - component: {fileID: 5658561295132233584}
+  - component: {fileID: -8144380024566350614}
   m_Layer: 3
   m_Name: DoubleOrHalf
   m_TagString: dice
@@ -368,7 +369,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 63fc94cdea0665849bb47ee5b7b51df0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -475,3 +476,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.72727275, y: 0.72727275}
   m_EdgeRadius: 0
+--- !u!114 &-8144380024566350614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5247547573727769084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d5b71971af6fc4cb5306863ba14f8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLocalUV
+  material: {fileID: 0}
+  shiny: 0

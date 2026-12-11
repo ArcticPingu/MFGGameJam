@@ -32,7 +32,7 @@ public class BossManager : MonoBehaviour
     {
         bossRounds++;
 
-        if(bossRounds == 2 && GameManager.Instance.souls < bosses[bossID].bossSouls)
+        if(bossRounds == 4 && GameManager.Instance.souls < bosses[bossID].bossSouls)
         {
             if(AudioManager.Instance != null)
                 AudioManager.Instance.SetGood(false);
@@ -44,7 +44,7 @@ public class BossManager : MonoBehaviour
             candle.bad = false;
         }
 
-        if(bossRounds < 3)
+        if(bossRounds < 4)
             return true;
 
 

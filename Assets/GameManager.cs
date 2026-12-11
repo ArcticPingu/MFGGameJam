@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using TMPro;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
@@ -39,7 +42,8 @@ public class GameManager : MonoBehaviour
         intro,
         planing,
         rolling,
-        reward
+        reward,
+        upgrade
     }
 
     public GameState state;
@@ -48,9 +52,11 @@ public class GameManager : MonoBehaviour
     public GameObject[] startDice;
     public PlayableDirector director;
     public BossManager bossManager;
+    public Collider2D totalBounds;
 
     [Header("Dice")]
     public int bloodMult = 1;
+    
 
     
     [ContextMenu("Play Round")]
@@ -75,10 +81,22 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        bool first = true;
+
         foreach (var item in startDice)
         {
-            AddNewDice(item);
+            if(first)
+            {
+                AddNewDice(item, RollArea.transform.position);
+                first = false;
+            }
+            else
+            {
+                AddNewDice(item); 
+            }
         }
+
+        InvokeRepeating(nameof(DiceSafety), 1, 1);
     }
 
     int doneRolls;
@@ -91,6 +109,8 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Resolve");
 
+        rolledDice.RemoveAll(x => x == null);
+
         foreach (Dice item in rolledDice)
         {
             SpawnSoulsAdd(item.transform.position, item.Resolve());
@@ -98,7 +118,7 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
 
-        if(round >= 3)
+        if(round >= 2)
             ChangeState(GameState.reward);
         else
             ChangeState(GameState.planing);
@@ -135,9 +155,9 @@ public class GameManager : MonoBehaviour
             soulsText.text = souls.ToString();
     }
     
-    void ChangeState(GameState newState)
+    void ChangeState(GameState newState, [CallerMemberName] string caller = "")
     {
-        Debug.Log("ChangeState to" + newState); 
+        Debug.Log("ChangeState to: " + newState + "from: " + caller); 
 
         switch (newState)
         {
@@ -162,6 +182,9 @@ public class GameManager : MonoBehaviour
                     StartCoroutine(LoadRetry());
                 }
                 break;
+            case GameState.upgrade:
+                state = GameState.upgrade;
+            break;
 
             default:
                 break;
@@ -180,7 +203,7 @@ public class GameManager : MonoBehaviour
 
         soulsText.text = "";
 
-        int roundsLeft = 10 - (round + 3 * bossManager.bossRounds);
+        int roundsLeft = 12 - (round + 3 * bossManager.bossRounds);
 
         string wholeText = "";
 
@@ -277,5 +300,24 @@ public class GameManager : MonoBehaviour
 
         GameObject go = Instantiate(soulsRemove, new Vector2(pos.x,3.84f), Quaternion.identity);
         go.GetComponent<FloatingSouls>().Init(val, pos.y);
+    }
+
+    public void UpgrateDice()
+    {
+        ChangeState(GameState.planing);
+    }
+
+    void DiceSafety()
+    {
+        Bounds b = totalBounds.bounds;
+
+        foreach (var item in dices)
+        {
+            Vector3 p = item.transform.position;
+            float x = Mathf.Clamp(p.x, b.min.x + 0.2f, b.max.x - 0.2f);
+            float y = Mathf.Clamp(p.y, b.min.y + 0.2f, b.max.y - 0.2f);
+            if (x != p.x || y != p.y)
+                item.transform.position = new Vector3(x, y, p.z);
+        }
     }
 }

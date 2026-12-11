@@ -16,6 +16,7 @@ MonoBehaviour:
   description: 'Dashes around and temporarily disables every die it hits for the
     current round. Has a 50% chance to duplicate itself at the end of the round.
     [ANIMAL]'
+  upgradedDescription: It steals all the winnings from the dice it touches.
   faces:
   - rid: 3539489816320671828
   - rid: 3539489816320671823
@@ -32,6 +33,8 @@ MonoBehaviour:
         sprite: {fileID: 8955995570524420318, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1
+        stolenDice: []
         number: 20
     - rid: 3539489816320671824
       type: {class: KillerBunnyFace, ns: , asm: Assembly-CSharp}
@@ -39,6 +42,8 @@ MonoBehaviour:
         sprite: {fileID: 8554740348292627904, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1
+        stolenDice: []
         number: 30
     - rid: 3539489816320671825
       type: {class: KillerBunnyFace, ns: , asm: Assembly-CSharp}
@@ -46,6 +51,8 @@ MonoBehaviour:
         sprite: {fileID: 3231719702223931655, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1
+        stolenDice: []
         number: 40
     - rid: 3539489816320671826
       type: {class: KillerBunnyFace, ns: , asm: Assembly-CSharp}
@@ -53,6 +60,8 @@ MonoBehaviour:
         sprite: {fileID: 907713629965955107, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1
+        stolenDice: []
         number: 50
     - rid: 3539489816320671827
       type: {class: KillerBunnyFace, ns: , asm: Assembly-CSharp}
@@ -60,6 +69,8 @@ MonoBehaviour:
         sprite: {fileID: 8119163776499852225, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1
+        stolenDice: []
         number: 60
     - rid: 3539489816320671828
       type: {class: KillerBunnyFace, ns: , asm: Assembly-CSharp}
@@ -67,4 +78,6 @@ MonoBehaviour:
         sprite: {fileID: 2114387567971805844, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - animal
+        affectedTimesMultiplyer: 1
+        stolenDice: []
         number: 10

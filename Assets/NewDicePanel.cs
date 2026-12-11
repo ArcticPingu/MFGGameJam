@@ -12,11 +12,20 @@ public class NewDicePanel : MonoBehaviour
     public void PopulateRandomDice()
     {
         GameObject[] dice = Resources.LoadAll<GameObject>("DicePrefabs");
-        this.dice = dice[Random.Range(0,dice.Length)];
+        this.dice = dice[Random.Range(0, dice.Length)];
 
-        Dice diceComponent = this.dice.GetComponent<Dice>();
-
-        UpdateInfo(diceComponent.diceType.diceName, diceComponent.diceType.description, diceComponent.diceType.faces[0].sprite);
+        if (this.dice.TryGetComponent(out Dice diceComponent))
+        {
+            UpdateInfo(diceComponent.diceType.diceName, diceComponent.diceType.description, diceComponent.diceType.faces[0].sprite);
+        }
+        else if (this.dice.TryGetComponent(out DiceUpgrade diceUpgrade))
+        {
+            UpdateInfo("Dice Upgrade", "Allows you to upgrade a die, greatly increasing its abilities.", diceUpgrade.sprite);
+        }
+        else
+        {
+            Debug.LogWarning("Prefab has neither Dice nor DiceUpgrade: " + this.dice.name);
+        }
     }
 
     private void UpdateInfo(string title, string info, Sprite sprite)
@@ -28,8 +37,8 @@ public class NewDicePanel : MonoBehaviour
 
     public void Select()
     {
-        GameManager.Instance.AddNewDice(dice);
         GameManager.Instance.RewardSelected();
+        GameManager.Instance.AddNewDice(dice);
         GameManager.Instance.ui.HideReward();
     }
 

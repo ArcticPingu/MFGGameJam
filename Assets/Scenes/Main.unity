@@ -1236,7 +1236,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.05, y: -28.8}
+  m_AnchoredPosition: {x: 0.00015242, y: -28.1}
   m_SizeDelta: {x: 800, y: 450}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &378663935
@@ -1839,10 +1839,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.009361702
-    y: 0.009077156
-    width: 0.98042554
-    height: 0.9803328
+    x: 0.010195412
+    y: 0.010574019
+    width: 0.9787595
+    height: 0.978852
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -3819,6 +3819,7 @@ MonoBehaviour:
   - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
   director: {fileID: 2112226560}
   bossManager: {fileID: 963021183}
+  totalBounds: {fileID: 1999675509}
   bloodMult: 1
 --- !u!114 &963021182
 MonoBehaviour:
@@ -6727,7 +6728,7 @@ Transform:
   m_GameObject: {fileID: 1782207906}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.6802, y: -3.4006, z: 0}
+  m_LocalPosition: {x: -11.7799, y: -3.4006, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6787,7 +6788,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 3.789713, y: 5.286442}
+  m_Size: {x: 4.4878445, y: 5.286442}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -7182,11 +7183,11 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0.05
   m_Points:
-  - {x: -1, y: 1}
-  - {x: -1, y: -1}
+  - {x: -1.4, y: 1}
+  - {x: -1.4, y: -1}
   - {x: 5.2, y: -1}
   - {x: 5.2, y: 1}
-  - {x: -1, y: 1}
+  - {x: -1.4, y: 1}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0

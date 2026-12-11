@@ -6,14 +6,14 @@ public class GambleDiceFace : DiceFace
 {
     public bool win;
     public double soulsTook;
-    public override double OnCollision(Dice dice) 
+    public override double OnCollision(Dice dice, Dice ownDice) 
     { 
         return 0;
     }
 
-    public override double Value()
+    public override double Value(Dice dice)
     {
-        return win ? soulsTook * 2 : 0;
+        return win ? soulsTook * 2 : soulsTook;
     }
 
     public override void OnRollStart(Dice dice)

@@ -23,6 +23,17 @@ public class Dice : MonoBehaviour
     [SerializeField] protected bool disabled;
     System.Action rollCallbackSave;
     bool saveUsed;
+
+    public Color glowColor;
+    public int priority;
+    public float glowTimeOut;
+
+
+    public bool upgraded;
+    public int addResolve = 1;
+
+    public double wouldBeResolve;
+
     public void Roll(System.Action rollCallback)
     {
         StopAllCoroutines();
@@ -45,23 +56,36 @@ public class Dice : MonoBehaviour
 
     public double Resolve()
     {
+        currentFace.ResolveEvent(this);
+
+        double value = currentFace.Value(this);
+
+        foreach (var item in outputFunctions)
+        {
+            for (int i = 0; i < currentFace.affectedTimesMultiplyer; i++)
+            {
+                value = item.Invoke(value); 
+            }
+        }
+
+        if(addResolve > 0)
+        {
+            addResolve--;
+            Resolve();
+        }
+
+        outputFunctions.Clear();
+        
+
         if(disabled)
         {
             renderer.color = new Color(1,1,1);
             rb.constraints = RigidbodyConstraints2D.None;
+            disabled = false;
+
+            wouldBeResolve = value;
             return 0;
         }
-        
-        currentFace.ResolveEvent(this);
-
-        double value = currentFace.Value();
-
-        foreach (var item in outputFunctions)
-        {
-            value = item.Invoke(value);
-        }
-
-        outputFunctions.Clear();
         
         return value;
     }
@@ -105,14 +129,26 @@ public class Dice : MonoBehaviour
         GetComponent<Rigidbody2D>().linearVelocity = (newPos - transform.position) * 10f;
 
         dragTimeout = 0.3f;
+
+        if(GameManager.Instance.state == GameManager.GameState.upgrade)
+        {
+            GameManager.Instance.UpgrateDice();
+            upgraded = true;
+            GetComponent<SpriteLocaShine>().shiny = true;
+        }
     }
 
-    public void OnHover()
+    public void OnHover(bool upgrade)
     {
         if(hoverTimeout < 0.01f && AudioManager.Instance != null)
             AudioManager.Instance.PlayOneShot(hover);
 
         hoverTimeout = 0.1f;
+        
+        if(upgrade)
+            ShowGlow(Color.green, 101);
+        else
+            ShowGlow(Color.red, 100);
     }
 
     void Update()
@@ -125,10 +161,18 @@ public class Dice : MonoBehaviour
 
         GetComponent<Rigidbody2D>().linearDamping = 15 - (dragTimeout * 15 / 0.3f);
         
-        transform.GetChild(1).gameObject.SetActive(dragTimeout > 0.1f);
-        transform.GetChild(0).gameObject.SetActive(selected);
-        transform.GetChild(1).gameObject.SetActive(hoverTimeout > 0.01f);
+        if(selected)
+        {
+            ShowGlow(Color.turquoise, 0);
+        }
 
+        transform.GetChild(0).GetComponent<SpriteRenderer>().color = glowColor;
+        transform.GetChild(0).gameObject.SetActive(glowTimeOut > 0.01f);
+
+        if(glowTimeOut < 0)
+            priority = -1;
+
+        glowTimeOut -= Time.deltaTime;
     }
 
     void Start()
@@ -157,11 +201,14 @@ public class Dice : MonoBehaviour
         if(!collision.collider.gameObject.CompareTag("dice") || GameManager.Instance.state != GameManager.GameState.rolling)
             return;
         
-        currentFace.OnCollision(collision.collider.GetComponent<Dice>());
+        currentFace.OnCollision(collision.collider.GetComponent<Dice>(), this);
     }
 
     public void DisableTillRoundEnd()
     {
+        if(!(GameManager.Instance.state == GameManager.GameState.rolling))
+            return;
+
         disabled = true;
         renderer.color = new Color(1,1,1,0.3f);
         rb.constraints = RigidbodyConstraints2D.FreezeAll;
@@ -178,17 +225,30 @@ public class Dice : MonoBehaviour
         gameObject.SetActive(false);
         Object.Destroy(gameObject);
     }
+
+
+    public void ShowGlow(Color color, int priority)
+    {
+        if(this.priority > priority)
+            return;
+
+        this.glowTimeOut = 0.1f;
+        this.priority = priority;
+        this.glowColor = color;
+    }
 }
 
 [System.Serializable]
 public abstract class DiceFace
 {
     public Sprite sprite;
-    public abstract double Value();
-    public abstract double OnCollision(Dice dice);
+    public abstract double Value(Dice dice);
+    public abstract double OnCollision(Dice collisionDice, Dice ownDice);
     public virtual void ResolveEvent(Dice dice) {}
     public virtual void OnRollStart(Dice dice) {}
     public List<string> tags;
+
+    public int affectedTimesMultiplyer = 1;
 
     public bool IsOfType(string tag)
     {

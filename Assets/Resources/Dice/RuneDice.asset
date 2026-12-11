@@ -15,6 +15,8 @@ MonoBehaviour:
   diceName: Runic Dice
   description: 'Adds a random number between 1 and 6. Multiplies its score by the
     number of other Rune Dice, whether they''re in the stash or on the field. [RUNE]'
+  upgradedDescription: 'Multiplies every dice score by the number of Rune Dice, whether
+    they''re in the stash or on the field '
   faces:
   - rid: 3539489816320671890
   - rid: 3539489816320671891
@@ -31,6 +33,7 @@ MonoBehaviour:
         sprite: {fileID: -8458839685720555124, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
+        affectedTimesMultiplyer: 1
         number: 1
     - rid: 3539489816320671891
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
@@ -38,6 +41,7 @@ MonoBehaviour:
         sprite: {fileID: 8552540112958770368, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
+        affectedTimesMultiplyer: 1
         number: 2
     - rid: 3539489816320671892
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
@@ -45,6 +49,7 @@ MonoBehaviour:
         sprite: {fileID: -1310780584219161514, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
+        affectedTimesMultiplyer: 1
         number: 3
     - rid: 3539489816320671893
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
@@ -52,6 +57,7 @@ MonoBehaviour:
         sprite: {fileID: 5883645536030882410, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
+        affectedTimesMultiplyer: 1
         number: 4
     - rid: 3539489816320671894
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
@@ -59,6 +65,7 @@ MonoBehaviour:
         sprite: {fileID: -7952047263122309466, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
+        affectedTimesMultiplyer: 1
         number: 5
     - rid: 3539489816320671895
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
@@ -66,4 +73,5 @@ MonoBehaviour:
         sprite: {fileID: -6434813925510431312, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
+        affectedTimesMultiplyer: 1
         number: 6

@@ -15,6 +15,7 @@ MonoBehaviour:
   diceName: Gamble Dice
   description: Takes a random percent of youre total souls and either doubles them
     or looses all of them.
+  upgradedDescription: You will always get the souls you put in back.
   faces:
   - rid: 3539489816320671904
   - rid: 3539489816320671905
@@ -26,10 +27,14 @@ MonoBehaviour:
       data:
         sprite: {fileID: -8762774220913493284, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         win: 1
+        soulsTook: 0
     - rid: 3539489816320671905
       type: {class: GambleDiceFace, ns: , asm: Assembly-CSharp}
       data:
         sprite: {fileID: 2493276702967807437, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         win: 0
+        soulsTook: 0

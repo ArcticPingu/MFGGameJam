@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Normal Dice
   description: Add a random number from 1 to 6
+  upgradedDescription: Every effect affects this die twice.
   faces:
   - rid: 3539489756730097754
   - rid: 3539489756730097755
@@ -29,6 +30,7 @@ MonoBehaviour:
       data:
         sprite: {fileID: 4408340214934424875, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         number: 1
         collisionEvent: 0
     - rid: 3539489756730097755
@@ -36,6 +38,7 @@ MonoBehaviour:
       data:
         sprite: {fileID: 1832066072307506442, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         number: 2
         collisionEvent: 0
     - rid: 3539489756730097756
@@ -43,6 +46,7 @@ MonoBehaviour:
       data:
         sprite: {fileID: 2869745574704252756, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         number: 3
         collisionEvent: 0
     - rid: 3539489756730097757
@@ -50,6 +54,7 @@ MonoBehaviour:
       data:
         sprite: {fileID: -4442912849199145716, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         number: 4
         collisionEvent: 0
     - rid: 3539489756730097758
@@ -57,6 +62,7 @@ MonoBehaviour:
       data:
         sprite: {fileID: 7710977651213055604, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         number: 5
         collisionEvent: 0
     - rid: 3539489756730097759
@@ -64,5 +70,6 @@ MonoBehaviour:
       data:
         sprite: {fileID: -3998774416667247607, guid: 3de2a1113e32c3d448588508758057ea, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         number: 6
         collisionEvent: 0

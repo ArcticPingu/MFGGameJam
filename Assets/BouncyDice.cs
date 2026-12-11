@@ -50,6 +50,6 @@ public class BouncyDice : Dice
         Debug.Log("Dice Collision");
 
 
-        currentFace.OnCollision(collision.collider.GetComponent<Dice>());
+        currentFace.OnCollision(collision.collider.GetComponent<Dice>(), this);
     }
 }

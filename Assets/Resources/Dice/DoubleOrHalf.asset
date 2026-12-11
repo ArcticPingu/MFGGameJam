@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Double Or Half
   description: Either doubles or halves the score of all dice this round.
+  upgradedDescription: 10% chance to double your total souls at the end of a round.
   faces:
   - rid: 3539489816320671922
   - rid: 3539489816320671923
@@ -25,10 +26,12 @@ MonoBehaviour:
       data:
         sprite: {fileID: 6209085646723125895, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         win: 1
     - rid: 3539489816320671923
       type: {class: DoubleOrHalfFace, ns: , asm: Assembly-CSharp}
       data:
         sprite: {fileID: -2103139795918815745, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
+        affectedTimesMultiplyer: 1
         win: 0

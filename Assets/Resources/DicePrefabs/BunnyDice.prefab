@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 4250999444545228657}
   - component: {fileID: 5978894458176031382}
   - component: {fileID: 5132216399272902606}
+  - component: {fileID: -2179829929024969772}
   m_Layer: 3
   m_Name: BunnyDice
   m_TagString: dice
@@ -120,7 +121,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8240083782995655601}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.38, y: 1.57, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -150,9 +151,11 @@ MonoBehaviour:
   renderer: {fileID: 4250999444545228657}
   rb: {fileID: 5978894458176031382}
   diceType: {fileID: 11400000, guid: 43be745c009bb874cac306b972911c02, type: 2}
+  disabled: 0
   currentFace:
     rid: -2
   material2D: {fileID: 6200000, guid: 77d7232fc1e5e8a4d928b5799372c824, type: 2}
+  rollFaces: 0
   references:
     version: 2
     RefIds:
@@ -184,7 +187,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 63fc94cdea0665849bb47ee5b7b51df0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -291,6 +294,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.72727275, y: 0.72727275}
   m_EdgeRadius: 0
+--- !u!114 &-2179829929024969772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8240083782995655601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d5b71971af6fc4cb5306863ba14f8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLocalUV
+  material: {fileID: 0}
+  shiny: 0
 --- !u!1 &8917973385191214073
 GameObject:
   m_ObjectHideFlags: 0
