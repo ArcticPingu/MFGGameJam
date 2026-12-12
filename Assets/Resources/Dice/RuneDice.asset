@@ -35,6 +35,11 @@ MonoBehaviour:
         - rune
         affectedTimesMultiplyer: 1
         number: 1
+        colorSprite: {fileID: 97498022, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        color:
+        - {r: 0.3125447, g: 1, b: 0, a: 1}
+        - {r: 0, g: 0.647032, b: 1, a: 1}
+        - {r: 1, g: 0, b: 0, a: 1}
     - rid: 3539489816320671891
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
@@ -43,6 +48,11 @@ MonoBehaviour:
         - rune
         affectedTimesMultiplyer: 1
         number: 2
+        colorSprite: {fileID: 5883645536030882410, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        color:
+        - {r: 0.3125447, g: 1, b: 0, a: 1}
+        - {r: 0, g: 0.647032, b: 1, a: 1}
+        - {r: 1, g: 0, b: 0, a: 1}
     - rid: 3539489816320671892
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
@@ -51,6 +61,11 @@ MonoBehaviour:
         - rune
         affectedTimesMultiplyer: 1
         number: 3
+        colorSprite: {fileID: 1959038742, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        color:
+        - {r: 0.3125447, g: 1, b: 0, a: 1}
+        - {r: 0, g: 0.647032, b: 1, a: 1}
+        - {r: 1, g: 0, b: 0, a: 1}
     - rid: 3539489816320671893
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
@@ -59,6 +74,11 @@ MonoBehaviour:
         - rune
         affectedTimesMultiplyer: 1
         number: 4
+        colorSprite: {fileID: -701759153272980197, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        color:
+        - {r: 0.3125447, g: 1, b: 0, a: 1}
+        - {r: 0, g: 0.647032, b: 1, a: 1}
+        - {r: 1, g: 0, b: 0, a: 1}
     - rid: 3539489816320671894
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
@@ -67,6 +87,11 @@ MonoBehaviour:
         - rune
         affectedTimesMultiplyer: 1
         number: 5
+        colorSprite: {fileID: 1063646756, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        color:
+        - {r: 0.3125447, g: 1, b: 0, a: 1}
+        - {r: 0, g: 0.647032, b: 1, a: 1}
+        - {r: 1, g: 0, b: 0, a: 1}
     - rid: 3539489816320671895
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
@@ -75,3 +100,8 @@ MonoBehaviour:
         - rune
         affectedTimesMultiplyer: 1
         number: 6
+        colorSprite: {fileID: 1752837151, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        color:
+        - {r: 0.3125447, g: 1, b: 0, a: 1}
+        - {r: 0, g: 0.647032, b: 1, a: 1}
+        - {r: 1, g: 0, b: 0, a: 1}

@@ -14,6 +14,8 @@ public class Dice : MonoBehaviour
     public bool selected;
 
     [SerializeField] public SpriteRenderer renderer;
+    [SerializeField] public SpriteRenderer overlayRenderer;
+
     public Rigidbody2D rb;
 
     public DiceType diceType;
@@ -35,6 +37,7 @@ public class Dice : MonoBehaviour
     public double wouldBeResolve;
     [System.NonSerialized] public double gambleSoulsTook;
     [System.NonSerialized] public int effectRepeats = 1;
+    [System.NonSerialized] public Color curentColor;
     [System.NonSerialized] public List<Dice> bunnyBoosted = new();
     [System.NonSerialized] public List<Dice> stolenDice = new();
 
@@ -115,7 +118,8 @@ public class Dice : MonoBehaviour
         for (int i = 0; i < throwRollLength; i++)
         {
             currentFace = diceType.faces[i % diceType.faces.Count];
-            
+            currentFace.OnShowFace(this);
+
             renderer.sprite = currentFace.sprite;
 
             float speedFactor = 1/speed;
@@ -265,6 +269,8 @@ public abstract class DiceFace
     public abstract double OnCollision(Dice collisionDice, Dice ownDice);
     public virtual void ResolveEvent(Dice dice) {}
     public virtual void OnRollStart(Dice dice) {}
+    public virtual void OnShowFace(Dice dice) {}
+    
     public List<string> tags;
 
     public int affectedTimesMultiplyer = 1;

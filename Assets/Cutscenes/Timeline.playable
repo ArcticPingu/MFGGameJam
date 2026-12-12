@@ -323,10 +323,28 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 13.566667
+        time: 13.366667
         value: 0.41263
         inSlope: -0
-        outSlope: 0.050222166
+        outSlope: 0.048794862
+        tangentMode: 69
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 17.925959
+        value: 0.6351
+        inSlope: 0.048794862
+        outSlope: 0
+        tangentMode: 69
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 18.133333
+        value: 0.6351
+        inSlope: -0
+        outSlope: 0.05314892
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
@@ -334,7 +352,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 20.483334
         value: 0.76
-        inSlope: 0.050222166
+        inSlope: 0.05314892
         outSlope: -0.0029470692
         tangentMode: 69
         weightedMode: 0
@@ -599,10 +617,28 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 13.566667
+        time: 13.366667
         value: 0.41263
         inSlope: -0
-        outSlope: 0.050222166
+        outSlope: 0.048794862
+        tangentMode: 69
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 17.925959
+        value: 0.6351
+        inSlope: 0.048794862
+        outSlope: 0
+        tangentMode: 69
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 18.133333
+        value: 0.6351
+        inSlope: -0
+        outSlope: 0.05314892
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
@@ -610,7 +646,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 20.483334
         value: 0.76
-        inSlope: 0.050222166
+        inSlope: 0.05314892
         outSlope: -0.0029470692
         tangentMode: 69
         weightedMode: 0

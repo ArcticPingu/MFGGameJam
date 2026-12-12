@@ -304,7 +304,7 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.planing);
 
         if(AudioManager.Instance != null)
-            AudioManager.Instance.FadeInSong(clip, 8);
+            AudioManager.Instance.FadeInSong(clip, 5);
     }
 
     public void RewardSelected()
