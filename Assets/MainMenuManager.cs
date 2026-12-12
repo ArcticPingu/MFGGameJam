@@ -7,8 +7,9 @@ public class MainMenuManager : MonoBehaviour
 
     void Start()
     {
+        AudioManager.Instance.SetSong(song);
         AudioManager.Instance.SetGood(true);
-        AudioManager.Instance.FadeInSong(song);
+        AudioManager.Instance.FadeInMusic();
     }
 
     public void LoadGame()

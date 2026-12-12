@@ -784,10 +784,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.028618151
-    y: 0.029069766
-    width: 0.941946
-    height: 0.94186044
+    x: 0.027846027
+    y: 0.027656477
+    width: 0.94348896
+    height: 0.94323146
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -2594,15 +2594,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67762f60995d2a2488abce0e7565db4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  goodSource: {fileID: 581709369}
-  badSource: {fileID: 1673465617}
-  goodTarget: 0
-  badTarget: 0
+  musicSource: {fileID: 581709369}
+  bad: 0
   sfxSource: {fileID: 1909913946}
   currentSong:
     goodPart: {fileID: 0}
     badPart: {fileID: 0}
   good: 0
+  volumeTarget: 0
 --- !u!4 &1909913944
 Transform:
   m_ObjectHideFlags: 0

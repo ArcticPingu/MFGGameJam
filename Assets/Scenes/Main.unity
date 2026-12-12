@@ -1839,10 +1839,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.028618151
-    y: 0.029069766
-    width: 0.941946
-    height: 0.94186044
+    x: 0.027846027
+    y: 0.027656477
+    width: 0.94348896
+    height: 0.94323146
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -4088,6 +4088,7 @@ MonoBehaviour:
   soulsAdd: {fileID: 3416322608712556512, guid: ca33d618ef5d1df49a5f4761db2aa3b2, type: 3}
   soulsRemove: {fileID: 3416322608712556512, guid: 49de4b6c5d1fa304ba8017c01177f409, type: 3}
   clip:
+    name: song3
     goodPart: {fileID: 8300000, guid: 7d244c8e31624f745953dc88336b277b, type: 3}
     badPart: {fileID: 8300000, guid: 9cd30ec161a862540856759526830f43, type: 3}
   state: 0
@@ -4170,6 +4171,13 @@ MonoBehaviour:
     intro: {fileID: 8300000, guid: c342e517842c74b40b0e0e15f12f517f, type: 3}
     winOutro: {fileID: 8300000, guid: 8358e2d43665ced4db7e2f85433418fe, type: 3}
   candle: {fileID: 624303086}
+  songs:
+  - name: song1
+    goodPart: {fileID: 8300000, guid: 8bedfbc996feeb14cbd946daa4b8e31f, type: 3}
+    badPart: {fileID: 8300000, guid: c1d3f135be8e14d4ab00edd2022a5053, type: 3}
+  - name: song3
+    goodPart: {fileID: 8300000, guid: 7d244c8e31624f745953dc88336b277b, type: 3}
+    badPart: {fileID: 8300000, guid: 9cd30ec161a862540856759526830f43, type: 3}
 --- !u!82 &963021184
 AudioSource:
   m_ObjectHideFlags: 0

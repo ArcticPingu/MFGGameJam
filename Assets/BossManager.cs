@@ -19,6 +19,8 @@ public class BossManager : MonoBehaviour
     [SerializeField] public List<Boss> bosses;
     public Candle candle;
 
+    public List<GamePlaySong> songs;
+
     void UpdateBossInfo(int id)
     {
         
@@ -41,8 +43,7 @@ public class BossManager : MonoBehaviour
 
         if(bossRounds == 4 && GameManager.Instance.souls < bosses[bossID].bossSouls)
         {
-            if(AudioManager.Instance != null)
-                AudioManager.Instance.SetGood(false);
+            AudioManager.Instance.SetGood(false);
 
             candle.bad = true;
         }
@@ -59,6 +60,11 @@ public class BossManager : MonoBehaviour
         {
             bossRounds = 0;
             UpdateBossInfo(bossID + 1);
+            
+            List<GamePlaySong> nextSongs = new List<GamePlaySong>(songs);
+            nextSongs.RemoveAll(x => x.name == AudioManager.Instance.currentSong.name);
+
+            AudioManager.Instance.SetSong(nextSongs[Random.Range(0,nextSongs.Count)]);
             GameManager.Instance.maxDiceAmount += 1;
             return true;
         }

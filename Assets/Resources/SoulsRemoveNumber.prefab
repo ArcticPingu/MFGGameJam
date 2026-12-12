@@ -195,3 +195,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   soulsText: {fileID: 1506093456530165495}
+  remove: 1
+  yTarget: 0
