@@ -334,13 +334,13 @@ MonoBehaviour:
   selected: 0
   renderer: {fileID: 8947175164070816101}
   rb: {fileID: 2105333886468000508}
-  diceType: {fileID: 11400000, guid: 3df19b5875fc49444bf5a55fb8d7a30a, type: 2}
+  diceType: {fileID: 11400000, guid: 5a524738e6d0e824fb055f5dc3f59c0b, type: 2}
   disabled: 0
   glowColor: {r: 0, g: 0, b: 0, a: 0}
   priority: 0
   glowTimeOut: 0
   upgraded: 0
-  addResolve: 1
+  addResolve: 0
   wouldBeResolve: 0
   rollSoundEffect:
   - {fileID: 8300000, guid: fed89b2ea2819e9449d82e2fac0c030d, type: 3}
@@ -404,7 +404,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6209085646723125895, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+  m_Sprite: {fileID: 1760178616, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

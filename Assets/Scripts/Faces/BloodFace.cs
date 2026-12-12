@@ -11,7 +11,7 @@ public class BloodFace : DiceFace
         if(dice.currentFace.IsOfType("animal"))
         {
             dice.DestroyDice();
-            GameManager.Instance.bloodMult *= 2;
+            GameManager.Instance.bloodMult *= 4;
         }
 
         return 0;
@@ -21,7 +21,7 @@ public class BloodFace : DiceFace
     {
         if(dice.upgraded)
         {
-            int animals = GameManager.Instance.GetDiceInStash().Select(x => x.currentFace.IsOfType("animal")).Count();
+            int animals = GameManager.Instance.GetDiceInStash().Count(x => x.currentFace.IsOfType("animal"));
             return number * GameManager.Instance.bloodMult * animals;
         }
 

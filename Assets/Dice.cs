@@ -30,9 +30,13 @@ public class Dice : MonoBehaviour
 
 
     public bool upgraded;
-    public int addResolve = 1;
+    public int addResolve = 0;
 
     public double wouldBeResolve;
+    [System.NonSerialized] public double gambleSoulsTook;
+    [System.NonSerialized] public int effectRepeats = 1;
+    [System.NonSerialized] public List<Dice> bunnyBoosted = new();
+    [System.NonSerialized] public List<Dice> stolenDice = new();
 
     public AudioClip[] rollSoundEffect;
 
@@ -65,7 +69,7 @@ public class Dice : MonoBehaviour
 
         foreach (var item in outputFunctions)
         {
-            for (int i = 0; i < currentFace.affectedTimesMultiplyer; i++)
+            for (int i = 0; i < currentFace.affectedTimesMultiplyer * effectRepeats; i++)
             {
                 value = item.Invoke(value); 
             }
@@ -90,7 +94,7 @@ public class Dice : MonoBehaviour
             return 0;
         }
         
-        return value;
+        return System.Math.Round(value);
     }
 
     [SerializeReference, SubclassSelector] public DiceFace currentFace;

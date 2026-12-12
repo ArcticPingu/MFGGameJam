@@ -52,6 +52,7 @@ public class GameManager : MonoBehaviour
     public GameObject[] startDice;
     public BossManager bossManager;
     public Collider2D totalBounds;
+    public int maxDiceAmount = 5;
 
     [Header("Dice")]
     public int bloodMult = 1;
@@ -141,7 +142,7 @@ public class GameManager : MonoBehaviour
                 SelectMaxDice(item);
             }
 
-            ui.ShowStartSymbol(selectedDice() == 5 || selectedDice() >= dices.Count);
+            ui.ShowStartSymbol(selectedDice() == maxDiceAmount || selectedDice() >= dices.Count);
         }
         else if (state == GameState.rolling)
         {
@@ -258,11 +259,11 @@ public class GameManager : MonoBehaviour
     {
         if(RollArea.OverlapPoint(dice.rb.transform.position))
         {
-            if(selectedDice() < 5 && !dice.selected)
+            if(selectedDice() < maxDiceAmount && !dice.selected)
             {
                 dice.selected = true;
             }
-            else if(selectedDice() >= 5 && !dice.selected && dice.dragTimeout < 0.2f)
+            else if(selectedDice() >= maxDiceAmount && !dice.selected && dice.dragTimeout < 0.2f)
             {
                 dice.rb.linearVelocity = (StashArea.transform.position - dice.transform.position) * 5;
             }

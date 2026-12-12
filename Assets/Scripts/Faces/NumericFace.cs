@@ -20,6 +20,6 @@ public class NumericFace : DiceFace
     public override void ResolveEvent(Dice dice)
     {
         if(dice.upgraded)
-            this.affectedTimesMultiplyer = 2;
+            dice.effectRepeats = 2;
     }
 }

@@ -154,7 +154,7 @@ MonoBehaviour:
   priority: 0
   glowTimeOut: 0
   upgraded: 0
-  addResolve: 1
+  addResolve: 0
   wouldBeResolve: 0
   rollSoundEffect:
   - {fileID: 8300000, guid: fed89b2ea2819e9449d82e2fac0c030d, type: 3}

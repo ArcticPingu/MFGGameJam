@@ -38,7 +38,7 @@ MonoBehaviour:
     - rid: 3539489816320671891
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: 8552540112958770368, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: -1310780584219161514, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
         affectedTimesMultiplyer: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
     - rid: 3539489816320671892
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: -1310780584219161514, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: -7952047263122309466, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
         affectedTimesMultiplyer: 1
@@ -54,7 +54,7 @@ MonoBehaviour:
     - rid: 3539489816320671893
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: 5883645536030882410, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: -6434813925510431312, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
         affectedTimesMultiplyer: 1
@@ -62,7 +62,7 @@ MonoBehaviour:
     - rid: 3539489816320671894
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: -7952047263122309466, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: 2493276702967807437, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
         affectedTimesMultiplyer: 1
@@ -70,7 +70,7 @@ MonoBehaviour:
     - rid: 3539489816320671895
       type: {class: RuneFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: -6434813925510431312, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: -8762774220913493284, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags:
         - rune
         affectedTimesMultiplyer: 1

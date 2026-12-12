@@ -15,7 +15,7 @@ MonoBehaviour:
   diceName: Bloody Dice
   description: Adds a random number from 1 to 5 or 9. Every Animal Die it touches
     is permanently deleted, and each deleted Animal Die permanently buffs all Blood
-    Dice with a *2 multiplier.
+    Dice with a *3 multiplier.
   upgradedDescription: Multiplies its result by the number of Animal Dice in the
     stash.
   faces:

@@ -156,7 +156,7 @@ MonoBehaviour:
   priority: 0
   glowTimeOut: 0
   upgraded: 0
-  addResolve: 1
+  addResolve: 0
   wouldBeResolve: 0
   rollSoundEffect:
   - {fileID: 8300000, guid: 5e98ee4c5bf441441b2b50f8262caab5, type: 3}
@@ -218,7 +218,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -701759153272980197, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+  m_Sprite: {fileID: 8552540112958770368, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

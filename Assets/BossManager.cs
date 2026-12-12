@@ -59,6 +59,7 @@ public class BossManager : MonoBehaviour
         {
             bossRounds = 0;
             UpdateBossInfo(bossID + 1);
+            GameManager.Instance.maxDiceAmount += 1;
             return true;
         }
         else

@@ -3,15 +3,14 @@ using System.Collections.Generic;
 [System.Serializable]
 public class BunnyFace : DiceFace
 {
-    List<Dice> resolceAddedDice = new();
     public override double OnCollision(Dice dice, Dice ownDice) 
     { 
-        dice.AddOutputFunction(v => v * 1.3f);
+        dice.AddOutputFunction(v => v * 1.5f);
 
-        if(!resolceAddedDice.Contains(dice) && ownDice.upgraded)
+        if(!ownDice.bunnyBoosted.Contains(dice) && ownDice.upgraded)
             dice.addResolve += 1;
 
-        resolceAddedDice.Add(dice);
+        ownDice.bunnyBoosted.Add(dice);
 
         return 0;
     }
@@ -23,7 +22,7 @@ public class BunnyFace : DiceFace
 
     public override void OnRollStart(Dice dice)
     {
-        resolceAddedDice.Clear();
+        dice.bunnyBoosted.Clear();
     }
 
 }

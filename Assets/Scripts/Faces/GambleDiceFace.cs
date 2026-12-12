@@ -6,24 +6,25 @@ using UnityEngine;
 public class GambleDiceFace : DiceFace
 {
     public bool win;
-    public double soulsTook;
-    public override double OnCollision(Dice dice, Dice ownDice) 
-    { 
+    public override double OnCollision(Dice dice, Dice ownDice)
+    {
         return 0;
     }
 
     public override double Value(Dice dice)
     {
-        return win ? soulsTook * 2 : dice.upgraded ? soulsTook : 0;
+        // OnRollStart runs on the face shown before the roll, Value on the face it lands on,
+        // so the amount has to live on the die.
+        return win ? dice.gambleSoulsTook * 2 : dice.upgraded ? dice.gambleSoulsTook : 0;
     }
 
     public override void OnRollStart(Dice dice)
     {
-        soulsTook = Math.Round(RandomGaussian() * GameManager.Instance.souls);
+        dice.gambleSoulsTook = Math.Round(RandomGaussian() * GameManager.Instance.souls);
 
-        Debug.Log("gamble: " + soulsTook);
+        Debug.Log("gamble: " + dice.gambleSoulsTook);
 
-        GameManager.Instance.TakeSouls(dice.transform.position, soulsTook);
+        GameManager.Instance.TakeSouls(dice.transform.position, dice.gambleSoulsTook);
     }
 
     public float RandomGaussian()

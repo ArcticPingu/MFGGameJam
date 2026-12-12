@@ -5,7 +5,6 @@ using UnityEngine;
 [System.Serializable]
 public class KillerBunnyFace : DiceFace
 {
-    public List<Dice> stolenDice;
     public int number;
     public override double OnCollision(Dice dice, Dice ownDice) 
     { 
@@ -15,7 +14,7 @@ public class KillerBunnyFace : DiceFace
             
             if(ownDice.upgraded)
             {
-                stolenDice.Add(dice);
+                ownDice.stolenDice.Add(dice);
             }
         }
 
@@ -32,12 +31,12 @@ public class KillerBunnyFace : DiceFace
 
     public override double Value(Dice dice)
     {
-        return number + stolenDice.Sum(x => x.wouldBeResolve);
+        return number + dice.stolenDice.Sum(x => x.wouldBeResolve);
     }
 
     public override void OnRollStart(Dice dice)
     {
-        stolenDice.Clear();
+        dice.stolenDice.Clear();
     }
 
 }

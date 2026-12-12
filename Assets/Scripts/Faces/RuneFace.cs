@@ -17,7 +17,7 @@ public class RuneFace : DiceFace
 
     public override void OnRollStart(Dice dice)
     {
-        if(dice.upgraded) GameManager.Instance.dices.ForEach(x => x.AddOutputFunction(x => x * GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune"))));
+        if(dice.upgraded) GameManager.Instance.GetDiceInPlay().ForEach(x => x.AddOutputFunction(x => x * GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune"))));
     }
 
 }

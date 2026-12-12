@@ -24,14 +24,14 @@ MonoBehaviour:
     - rid: 3539489816320671922
       type: {class: DoubleOrHalfFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: 6209085646723125895, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: 1760178616, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
         affectedTimesMultiplyer: 1
         win: 1
     - rid: 3539489816320671923
       type: {class: DoubleOrHalfFace, ns: , asm: Assembly-CSharp}
       data:
-        sprite: {fileID: -2103139795918815745, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        sprite: {fileID: 252270774, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
         affectedTimesMultiplyer: 1
         win: 0
