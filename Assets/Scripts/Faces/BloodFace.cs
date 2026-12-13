@@ -22,7 +22,7 @@ public class BloodFace : DiceFace
         if(dice.upgraded)
         {
             int animals = GameManager.Instance.GetDiceInStash().Count(x => x.currentFace.IsOfType("animal"));
-            return number * GameManager.Instance.bloodMult * animals;
+            return number * GameManager.Instance.bloodMult * (animals + 1);
         }
 
         return number * GameManager.Instance.bloodMult;

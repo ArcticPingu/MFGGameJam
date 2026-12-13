@@ -143,8 +143,12 @@ public class GameManager : MonoBehaviour
         PlayRound();
     }
 
+    public static double lastScore = 0;
+
     void Update()
     {
+        lastScore = souls;
+        
         if(state == GameState.planing)
         {
             foreach (var item in dices)
