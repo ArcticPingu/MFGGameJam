@@ -58,7 +58,7 @@ public class BossManager : MonoBehaviour
 
         if(GameManager.Instance.souls >= bosses[bossID].bossSouls)
         {
-            if(bossID == 5)
+            if(bossID >= bosses.Count - 1)
             {
                 SceneManager.LoadScene("Win");
                 return true;
