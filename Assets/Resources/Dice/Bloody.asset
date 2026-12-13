@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Bloody
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Bloody Dice
-  description: 'Scores 1, 2, 3, 4, 5 or 9, times the Blood multiplier. Every Animal Die it touches while rolling is destroyed for good and multiplies the Blood multiplier by 5 for all Blood Dice for the rest of the run. Immune to Killer Bunny. [BLOOD]'
-  upgradedDescription: 'Its score is also multiplied by the number of Animal Dice in the stash. With no Animal Dice in the stash it scores 0.'
+  description: 'Scores 1-5 or 9. Destroys every Animal Die it touches; each one gives
+    all Blood Dice x6 for the rest of the run. Immune to Killer Bunny. [BLOOD]'
+  upgradedDescription: Its score is also multiplied by the number of Animal Dice
+    in the stash. With no Animal Dice in the stash it scores 0.
   faces:
   - rid: 3539489803939872852
   - rid: 3539489803939872854
@@ -32,6 +34,7 @@ MonoBehaviour:
         tags:
         - blood
         affectedTimesMultiplyer: 1
+        weight: 1
         number: 1
     - rid: 3539489803939872854
       type: {class: BloodFace, ns: , asm: Assembly-CSharp}
@@ -40,6 +43,7 @@ MonoBehaviour:
         tags:
         - blood
         affectedTimesMultiplyer: 1
+        weight: 1
         number: 2
     - rid: 3539489803939872855
       type: {class: BloodFace, ns: , asm: Assembly-CSharp}
@@ -48,6 +52,7 @@ MonoBehaviour:
         tags:
         - blood
         affectedTimesMultiplyer: 1
+        weight: 1
         number: 3
     - rid: 3539489803939872856
       type: {class: BloodFace, ns: , asm: Assembly-CSharp}
@@ -56,6 +61,7 @@ MonoBehaviour:
         tags:
         - blood
         affectedTimesMultiplyer: 1
+        weight: 1
         number: 4
     - rid: 3539489803939872857
       type: {class: BloodFace, ns: , asm: Assembly-CSharp}
@@ -64,6 +70,7 @@ MonoBehaviour:
         tags:
         - blood
         affectedTimesMultiplyer: 1
+        weight: 1
         number: 5
     - rid: 3539489803939872861
       type: {class: BloodFace, ns: , asm: Assembly-CSharp}
@@ -72,4 +79,5 @@ MonoBehaviour:
         tags:
         - blood
         affectedTimesMultiplyer: 1
+        weight: 1
         number: 9

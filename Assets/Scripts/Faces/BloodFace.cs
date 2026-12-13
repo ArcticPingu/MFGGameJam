@@ -11,7 +11,7 @@ public class BloodFace : DiceFace
         if(dice.currentFace.IsOfType("animal"))
         {
             dice.DestroyDice();
-            GameManager.Instance.bloodMult *= 5;
+            GameManager.Instance.bloodMult *= 6;
         }
 
         return 0;

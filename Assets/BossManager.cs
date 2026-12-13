@@ -73,6 +73,7 @@ public class BossManager : MonoBehaviour
                 List<GamePlaySong> nextSongs = new List<GamePlaySong>(songs);
                 nextSongs.RemoveAll(x => x.name == AudioManager.Instance.currentSong.name);
 
+                AudioManager.Instance.SetGood(true);
                 AudioManager.Instance.FadeOutMusic();
 
                 AudioManager.Instance.SetSong(nextSongs[Random.Range(0,nextSongs.Count)]);  
