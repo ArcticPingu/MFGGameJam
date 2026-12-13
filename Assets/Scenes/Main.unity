@@ -2240,10 +2240,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.22320709
-    y: -0.03295129
-    width: 0.3094279
-    height: 0.3094556
+    x: 0.03545528
+    y: 0.03581662
+    width: 0.92828363
+    height: 0.9283668
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -5873,7 +5873,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1247027783
 MonoBehaviour:
   m_ObjectHideFlags: 0
