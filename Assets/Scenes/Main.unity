@@ -1839,10 +1839,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.027846027
-    y: 0.027656477
-    width: 0.94348896
-    height: 0.94323146
+    x: 0.03395311
+    y: 0.03448276
+    width: 0.9312854
+    height: 0.9310345
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -4094,7 +4094,7 @@ MonoBehaviour:
   state: 0
   startDice:
   - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
-  - {fileID: 5247547573727769084, guid: 4ea9fb8118c95ec43934e5ea052af1c8, type: 3}
+  - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
   - {fileID: 5247547573727769084, guid: 898e27b44debdfe41a326bce598c8e9d, type: 3}
   bossManager: {fileID: 963021183}
   totalBounds: {fileID: 1999675509}
