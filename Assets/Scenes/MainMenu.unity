@@ -784,10 +784,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.027846027
-    y: 0.027656477
-    width: 0.94348896
-    height: 0.94323146
+    x: 0.03395311
+    y: 0.03448276
+    width: 0.9312854
+    height: 0.9310345
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -6863,9 +6863,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   song:
-    name: 
+    name: menu
     goodPart: {fileID: 8300000, guid: 8117808bb8512a143a30c5e48691c898, type: 3}
     badPart: {fileID: 8300000, guid: 8117808bb8512a143a30c5e48691c898, type: 3}
+  mat: {fileID: -876546973899608171, guid: 22541123b5258d74299db99c49072121, type: 3}
 --- !u!1 &1395531094
 GameObject:
   m_ObjectHideFlags: 0

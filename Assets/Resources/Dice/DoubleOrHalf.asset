@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DoubleOrHalf
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Double Or Half
-  description: 'Scores nothing itself. 50/50 to double or halve the score of every die in play this round. When it doubles it rolls again, so doubles keep stacking until it lands on halve.'
+  description: 'Scores nothing itself. 2 in 3 chance to double the score of every die in play this round, otherwise halves it. When it doubles it rolls again, so doubles keep stacking until it misses. A halve only counts if it is the first roll.'
   upgradedDescription: 'Every time it doubles, every die in play also scores one extra time.'
   faces:
   - rid: 3539489816320671922
@@ -27,6 +27,7 @@ MonoBehaviour:
         sprite: {fileID: 1760178616, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
         affectedTimesMultiplyer: 1
+        weight: 2
         win: 1
     - rid: 3539489816320671923
       type: {class: DoubleOrHalfFace, ns: , asm: Assembly-CSharp}
@@ -34,4 +35,5 @@ MonoBehaviour:
         sprite: {fileID: 252270774, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
         tags: []
         affectedTimesMultiplyer: 1
+        weight: 1
         win: 0

@@ -338,8 +338,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   song:
-    goodPart: {fileID: 0}
-    badPart: {fileID: 0}
+    name: loss
+    goodPart: {fileID: 8300000, guid: e20d822502ef8de4c96a95ecfa5fedd4, type: 3}
+    badPart: {fileID: 8300000, guid: e20d822502ef8de4c96a95ecfa5fedd4, type: 3}
+  mat: {fileID: -876546973899608171, guid: 22541123b5258d74299db99c49072121, type: 3}
 --- !u!114 &1426969541
 MonoBehaviour:
   m_ObjectHideFlags: 0

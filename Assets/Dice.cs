@@ -7,6 +7,7 @@ public class Dice : MonoBehaviour
 {
     public float speed;
     public float rollLength;
+    public float rerollTimeScale = 0.4f;
 
     public float dragTimeout = 0;
     public float hoverTimeout = 0;
@@ -37,6 +38,7 @@ public class Dice : MonoBehaviour
     public double wouldBeResolve;
     [System.NonSerialized] public double gambleSoulsTook;
     [System.NonSerialized] public int effectRepeats = 1;
+    [System.NonSerialized] public int rerolls;
     [System.NonSerialized] public Color curentColor;
     [System.NonSerialized] public List<Dice> bunnyBoosted = new();
     [System.NonSerialized] public List<Dice> stolenDice = new();
@@ -116,15 +118,19 @@ public class Dice : MonoBehaviour
         }
 
         const int maxRerolls = 50;
-        int rerolls = 0;
+        rerolls = 0;
 
         do
         {
-            int throwRollLength = (int)(rollLength * Random.Range(0.7f, 1.3f));
+            int throwRollLength = Mathf.Max(1, (int)(rollLength * Random.Range(0.7f, 1.3f)));
+
+            int faceCount = diceType.faces.Count;
+            int targetFace = PickWeightedFace();
+            int startOffset = ((targetFace - (throwRollLength - 1)) % faceCount + faceCount) % faceCount;
 
             for (int i = 0; i < throwRollLength; i++)
             {
-                currentFace = diceType.faces[i % diceType.faces.Count];
+                currentFace = diceType.faces[(startOffset + i) % faceCount];
                 currentFace.OnShowFace(this);
 
                 renderer.sprite = currentFace.sprite;
@@ -142,7 +148,9 @@ public class Dice : MonoBehaviour
                     AudioManager.Instance.PlayControlledOneshot(rollSoundEffect[Random.Range(0,rollSoundEffect.Length)], Random.Range(0.6f,1f), 0.1f);
                 }
 
-                yield return new WaitForSeconds(speedFactor + slowDownFactor); //  * Random.Range(0.7f, 1.3f)
+                float rerollFactor = rerolls > 0 ? rerollTimeScale : 1f;
+
+                yield return new WaitForSeconds((speedFactor + slowDownFactor) * rerollFactor); //  * Random.Range(0.7f, 1.3f)
             }
         }
         while (currentFace.OnLanded(this) && ++rerolls < maxRerolls);
@@ -151,6 +159,26 @@ public class Dice : MonoBehaviour
             rollCallback.Invoke();
 
         rolling = false;
+    }
+
+    int PickWeightedFace()
+    {
+        float total = 0;
+        foreach (var face in diceType.faces)
+            total += Mathf.Max(0, face.weight);
+
+        if (total <= 0)
+            return Random.Range(0, diceType.faces.Count);
+
+        float pick = Random.Range(0, total);
+        for (int i = 0; i < diceType.faces.Count; i++)
+        {
+            pick -= Mathf.Max(0, diceType.faces[i].weight);
+            if (pick < 0)
+                return i;
+        }
+
+        return diceType.faces.Count - 1;
     }
 
     public void BeforeResolve()
@@ -327,6 +355,7 @@ public abstract class DiceFace
     public List<string> tags;
 
     public int affectedTimesMultiplyer = 1;
+    public float weight = 1;
 
     public bool IsOfType(string tag)
     {

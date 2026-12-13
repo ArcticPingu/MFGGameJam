@@ -26,7 +26,7 @@ public class DoubleOrHalfFace : DiceFace
                 if (dice.upgraded)
                     item.addResolve += 1;
             }
-            else
+            else if (dice.rerolls == 0)
             {
                 item.AddOutputFunction(x => x / 2);
             }
