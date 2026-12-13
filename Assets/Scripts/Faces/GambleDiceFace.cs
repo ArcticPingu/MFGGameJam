@@ -43,6 +43,6 @@ public class GambleDiceFace : DiceFace
 
         float mean = 0.3f;
         float sigma = (1 - mean) / 3.0f;
-        return Mathf.Clamp(std * sigma + mean, 0, 1);
+        return Mathf.Clamp(std * sigma + mean, 0.1f, 1);
     }
 }
