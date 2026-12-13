@@ -47,7 +47,7 @@ Material:
     m_Floats:
     - _intensity: 4.38
     m_Colors:
-    - Color_1256EBB7: {r: 1, g: 0.6809179, b: 0, a: 1}
+    - Color_1256EBB7: {r: 0.99999994, g: 0.60272217, b: 0, a: 0.99999994}
     - White: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

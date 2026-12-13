@@ -365,6 +365,7 @@ MonoBehaviour:
     name: 
     goodPart: {fileID: 0}
     badPart: {fileID: 0}
+  mat: {fileID: 0}
 --- !u!114 &346805936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -975,7 +976,7 @@ MonoBehaviour:
     Programming by ArcticPingu
 
     Sound
-    by Igor'
+    by Igxch'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 42c6c2bb5cd4a3949904bf5f13942c5d, type: 2}
   m_sharedMaterial: {fileID: -3826969871789552662, guid: 42c6c2bb5cd4a3949904bf5f13942c5d, type: 2}
