@@ -7,7 +7,7 @@ public class BunnyFace : DiceFace
     { 
         dice.AddOutputFunction(v => v * 2f);
 
-        if(!ownDice.bunnyBoosted.Contains(dice) && ownDice.upgraded)
+        if(ownDice.upgraded)
             dice.addResolve += 1;
 
         ownDice.bunnyBoosted.Add(dice);

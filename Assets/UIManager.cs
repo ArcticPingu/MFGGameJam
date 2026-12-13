@@ -23,7 +23,7 @@ public class UIManager : MonoBehaviour
             return;
 
         bool showUpgrade = dice.upgraded || state == GameManager.GameState.upgrade;
-        infoPanel.ShowInfo(dice.diceType.diceName, dice.diceType.description + (showUpgrade ? "\n\n\n" + dice.diceType.upgradedDescription : ""), dice.gameObject.GetEntityId());
+        infoPanel.ShowInfo(dice.upgraded ? "<color=green>" +  dice.diceType.diceName + "</color>" : dice.diceType.diceName, dice.diceType.description + (showUpgrade ? "\n <color=green>" + dice.diceType.upgradedDescription : ""), dice.gameObject.GetEntityId());
     }
 
     public void ShowReward()
