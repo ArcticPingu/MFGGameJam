@@ -509,6 +509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0951880cf3757d947b126c7df711076b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  hide: 0
 --- !u!1 &242099357
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,6 +718,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 293659850}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &293659851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -792,6 +805,7 @@ MonoBehaviour:
   maxdelta: 15
   speed: 0.1
   horizontal: 0
+  normalTransform: 0
 --- !u!1 &339923229
 GameObject:
   m_ObjectHideFlags: 0
@@ -923,10 +937,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.03395311
-    y: 0.03448276
-    width: 0.9312854
-    height: 0.9310345
+    x: 0
+    y: 0
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -6881,6 +6895,7 @@ MonoBehaviour:
   maxdelta: 15
   speed: 0.1
   horizontal: 0
+  normalTransform: 0
 --- !u!1 &1327054394
 GameObject:
   m_ObjectHideFlags: 0
