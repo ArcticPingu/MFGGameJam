@@ -217,6 +217,7 @@ MonoBehaviour:
   maxdelta: 15
   speed: 0.1
   horizontal: 0
+  normalTransform: 0
 --- !u!114 &341483284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364,8 +365,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   song:
     name: win
-    goodPart: {fileID: 0}
-    badPart: {fileID: 0}
+    goodPart: {fileID: 8300000, guid: b71bb6070ba1cf9449ece0998ef23a81, type: 3}
+    badPart: {fileID: 8300000, guid: b71bb6070ba1cf9449ece0998ef23a81, type: 3}
   mat: {fileID: -876546973899608171, guid: 22541123b5258d74299db99c49072121, type: 3}
 --- !u!114 &346805936
 MonoBehaviour:
