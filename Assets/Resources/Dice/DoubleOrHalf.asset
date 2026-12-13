@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DoubleOrHalf
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Double Or Half
-  description: Either doubles or halves the score of all dice this round.
-  upgradedDescription: 10% chance to double your total souls at the end of a round.
+  description: 'Scores nothing itself. 50/50 to double or halve the score of every die in play this round. When it doubles it rolls again, so doubles keep stacking until it lands on halve.'
+  upgradedDescription: 'Every time it doubles, every die in play also scores one extra time.'
   faces:
   - rid: 3539489816320671922
   - rid: 3539489816320671923

@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
     public int maxDiceAmount = 5;
 
     [Header("Dice")]
-    public int bloodMult = 1;
+    public double bloodMult = 1;
     
 
     
@@ -96,6 +96,8 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        shaderMat.SetFloat("_Strength", 0);
+
         InvokeRepeating(nameof(DiceSafety), 1, 1);
     }
 
@@ -110,6 +112,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Resolve");
 
         rolledDice.RemoveAll(x => x == null);
+        
+        foreach (Dice item in rolledDice)
+            item.BeforeResolve();
 
         foreach (Dice item in rolledDice)
         {
@@ -122,6 +127,11 @@ public class GameManager : MonoBehaviour
             ChangeState(GameState.reward);
         else
             ChangeState(GameState.planing);
+    }
+
+    public void RequestExtra(double souls, Vector2 pos)
+    {
+        SpawnSoulsAdd(pos, souls);
     }
 
     void Roll()
@@ -148,6 +158,8 @@ public class GameManager : MonoBehaviour
         {
             ui.ShowStartSymbol(false);
         }
+
+        souls = Math.Round(souls);
 
         divider.gameObject.SetActive(state == GameState.rolling);
 
@@ -190,6 +202,7 @@ public class GameManager : MonoBehaviour
                 else
                 {
                     ui.blocker.gameObject.SetActive(true);
+                    ui.blocker.color = new Color(0,0,0,0);
                     StartCoroutine(LoadRetry());
                 }
                 break;
@@ -202,8 +215,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public Material shaderMat;
+    public GamePlaySong endSong;
+
+
     IEnumerator LoadRetry()
     {
+        AudioManager.Instance.SetSong(endSong);
+
+        float strength = 0;
+
+        while(strength < 1000)
+        {
+            shaderMat.SetFloat("_Strength", strength);
+            strength += Time.deltaTime * 300;
+
+            yield return null;
+        }
+
         yield return new WaitForSeconds(1);
         SceneManager.LoadScene("Retry");
     }
@@ -214,7 +243,7 @@ public class GameManager : MonoBehaviour
 
         soulsText.text = "";
 
-        int roundsLeft = 13 - (round + 3 * bossManager.bossRounds);
+        int roundsLeft = 15 - (round + 3 * bossManager.bossRounds);
 
         string wholeText = "";
 
@@ -293,7 +322,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => state == GameState.planing);
 
         Vector2 pos = (overridePos == null) ? StashArea.transform.position : overridePos.Value;
-        Instantiate(dice, pos, Quaternion.identity);
+            Instantiate(dice, pos, Quaternion.identity);
 
         dice.GetComponent<Dice>().selected = false;
     }
@@ -307,7 +336,8 @@ public class GameManager : MonoBehaviour
         {
             AudioManager.Instance.SetSong(clip);
             AudioManager.Instance.SetGood(true);
-            AudioManager.Instance.FadeInMusic(1);
+            AudioManager.Instance.FadeOutMusic();
+            AudioManager.Instance.FadeInMusic(5);
         }
     }
 

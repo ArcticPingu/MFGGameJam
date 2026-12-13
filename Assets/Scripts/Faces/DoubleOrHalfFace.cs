@@ -5,21 +5,34 @@ using UnityEngine;
 public class DoubleOrHalfFace : DiceFace
 {
     public bool win;
-    public override double OnCollision(Dice dice, Dice ownDice) 
-    { 
+    public override double OnCollision(Dice dice, Dice ownDice)
+    {
         return 0;
     }
 
     public override double Value(Dice dice)
     {
-        return dice.upgraded ? (Random.Range(0,11) == 0 ? GameManager.Instance.souls : 0) : 0;
+        return 0;
     }
 
-    public override void OnRollStart(Dice dice)
+    public override bool OnLanded(Dice dice)
     {
         foreach (var item in GameManager.Instance.GetDiceInPlay())
         {
-            item.AddOutputFunction(x => this.win ? x * 2 : x / 2);
+            if (win)
+            {
+                item.AddOutputFunction(x => x * 2);
+
+                if (dice.upgraded)
+                    item.addResolve += 1;
+            }
+            else
+            {
+                item.AddOutputFunction(x => x / 2);
+            }
         }
+
+        return win;
     }
+
 }

@@ -13,10 +13,8 @@ MonoBehaviour:
   m_Name: RuneDice
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Runic Dice
-  description: 'Adds a random number between 1 and 6. Multiplies its score by the
-    number of other Rune Dice, whether they''re in the stash or on the field. [RUNE]'
-  upgradedDescription: 'Multiplies every dice score by the number of Rune Dice, whether
-    they''re in the stash or on the field '
+  description: 'Gets a random color: green, blue or red. Scores its number (1 to 6) times the number of Rune Dice in play, to the power of how many Rune Dice in play share its color, divided by the number of non-Rune Dice in play. [RUNE]'
+  upgradedDescription: 'When the roll starts, multiplies the score of every die in play by the number of Rune Dice you own, in the stash or on the field.'
   faces:
   - rid: 3539489816320671890
   - rid: 3539489816320671891

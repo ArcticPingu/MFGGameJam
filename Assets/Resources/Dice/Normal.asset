@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Normal
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Normal Dice
-  description: Add a random number from 1 to 6
-  upgradedDescription: Every effect affects this die twice.
+  description: 'Scores 1 to 6.'
+  upgradedDescription: 'Every score modifier on this die (like Bunny or Double Or Half) is applied 3 times, and every extra score it gets is tripled.'
   faces:
   - rid: 3539489756730097754
   - rid: 3539489756730097755

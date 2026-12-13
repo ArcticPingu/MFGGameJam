@@ -13,11 +13,8 @@ MonoBehaviour:
   m_Name: Bloody
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Bloody Dice
-  description: Adds a random number from 1 to 5 or 9. Every Animal Die it touches
-    is permanently deleted, and each deleted Animal Die permanently buffs all Blood
-    Dice with a *3 multiplier.
-  upgradedDescription: Multiplies its result by the number of Animal Dice in the
-    stash.
+  description: 'Scores 1, 2, 3, 4, 5 or 9, times the Blood multiplier. Every Animal Die it touches while rolling is destroyed for good and multiplies the Blood multiplier by 5 for all Blood Dice for the rest of the run. Immune to Killer Bunny. [BLOOD]'
+  upgradedDescription: 'Its score is also multiplied by the number of Animal Dice in the stash. With no Animal Dice in the stash it scores 0.'
   faces:
   - rid: 3539489803939872852
   - rid: 3539489803939872854

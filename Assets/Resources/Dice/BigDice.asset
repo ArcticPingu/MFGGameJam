@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BigDice
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: BIG Dice
-  description: Add a random from 10, 20, 30, 40, 50, 60
-  upgradedDescription: Doubles all soul gains from dice in play.
+  description: 'Scores 10, 20, 30, 40, 50 or 60.'
+  upgradedDescription: 'When the roll starts, doubles the score of every die in play, including itself.'
   faces:
   - rid: 3539489820052029532
   - rid: 3539489820052029533

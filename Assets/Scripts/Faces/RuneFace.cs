@@ -1,3 +1,6 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -15,7 +18,21 @@ public class RuneFace : DiceFace
 
     public override double Value(Dice dice)
     {
-        return number * GameManager.Instance.dices.Count(x => x.currentFace.IsOfType("rune"));
+        List<Dice> runeDice = GameManager.Instance.GetDiceInPlay().Where(x => x.currentFace.IsOfType("rune")).ToList();
+        double nonRuneDice = GameManager.Instance.GetDiceInPlay().Count(x => !x.currentFace.IsOfType("rune"));
+
+        double runeDiceAmount = runeDice.Count();
+        double sameColorDice = GameManager.Instance.GetDiceInPlay().Count(x => x.currentFace.IsOfType("rune") && x.curentColor == dice.curentColor);
+        
+        if(sameColorDice > 1)
+        {
+            foreach (var item in GameManager.Instance.dices.Where(x => x.currentFace.IsOfType("rune") && x.curentColor == dice.curentColor))
+            {
+                item.ShowColorEventCMD();
+            }
+        }
+
+        return Math.Pow(number * runeDiceAmount, sameColorDice) / Math.Max(1, nonRuneDice);
     }
 
     public override void OnRollStart(Dice dice)
@@ -28,9 +45,7 @@ public class RuneFace : DiceFace
     public override void OnShowFace(Dice dice)
     {
         dice.overlayRenderer.sprite = colorSprite;
-        dice.curentColor = color[Random.Range(0,color.Length)];
+        dice.curentColor = color[UnityEngine.Random.Range(0,color.Length)];
         dice.overlayRenderer.color = dice.curentColor;
     }
-
-
 }

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: GambleDice
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Gamble Dice
-  description: Takes a random percent of youre total souls and either doubles them
-    or looses all of them.
-  upgradedDescription: You will always get the souls you put in back.
+  description: 'When the roll starts, stakes a random share of your souls (about 30% on average). 1 in 3 chance to win back double the stake, otherwise the stake is lost.'
+  upgradedDescription: 'If you lose, you get your stake back instead.'
   faces:
   - rid: 3539489816320671904
   - rid: 3539489816320671905
+  - rid: 3539489851111637077
   references:
     version: 2
     RefIds:
@@ -30,6 +30,13 @@ MonoBehaviour:
         affectedTimesMultiplyer: 1
         win: 1
     - rid: 3539489816320671905
+      type: {class: GambleDiceFace, ns: , asm: Assembly-CSharp}
+      data:
+        sprite: {fileID: -2103139795918815745, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}
+        tags: []
+        affectedTimesMultiplyer: 1
+        win: 0
+    - rid: 3539489851111637077
       type: {class: GambleDiceFace, ns: , asm: Assembly-CSharp}
       data:
         sprite: {fileID: -2103139795918815745, guid: ceb73e79f731ffb43a343d28a46b0854, type: 3}

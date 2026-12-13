@@ -58,14 +58,30 @@ public class BossManager : MonoBehaviour
 
         if(GameManager.Instance.souls >= bosses[bossID].bossSouls)
         {
+            if(bossID == 5)
+            {
+                SceneManager.LoadScene("Win");
+                return true;
+                
+            }
+
             bossRounds = 0;
             UpdateBossInfo(bossID + 1);
             
-            List<GamePlaySong> nextSongs = new List<GamePlaySong>(songs);
-            nextSongs.RemoveAll(x => x.name == AudioManager.Instance.currentSong.name);
+            if(AudioManager.Instance != null)
+            {
+                List<GamePlaySong> nextSongs = new List<GamePlaySong>(songs);
+                nextSongs.RemoveAll(x => x.name == AudioManager.Instance.currentSong.name);
 
-            AudioManager.Instance.SetSong(nextSongs[Random.Range(0,nextSongs.Count)]);
+                AudioManager.Instance.FadeOutMusic();
+
+                AudioManager.Instance.SetSong(nextSongs[Random.Range(0,nextSongs.Count)]);  
+
+                AudioManager.Instance.FadeInMusic(5);
+
+            }            
             GameManager.Instance.maxDiceAmount += 1;
+
             return true;
         }
         else

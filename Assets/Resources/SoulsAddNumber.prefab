@@ -195,3 +195,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   soulsText: {fileID: 1506093456530165495}
+  remove: 0
+  yTarget: 0
+  clip: {fileID: 8300000, guid: bb697649d4bccf14a91a9bf9b89c83f0, type: 3}

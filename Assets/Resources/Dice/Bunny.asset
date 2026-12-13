@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Bunny
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Bunny
-  description: 'Dashes around and multiplies every dice score it hits with 1.5. [ANIMAL]'
-  upgradedDescription: Every hit die will activate its effect ones more at the end
-    of the round.
+  description: 'Scores nothing itself. Dashes around and doubles the score of every die it hits. Hitting the same die again doubles it again. [ANIMAL]'
+  upgradedDescription: 'Every die it hits scores one extra time this round (once per die).'
   faces:
   - rid: 3539489758238474332
   references:

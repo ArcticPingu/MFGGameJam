@@ -23,9 +23,14 @@ public class FloatingSouls : MonoBehaviour
 
     double value;
     float speed;
+    public AudioClip clip;
+    public static int combo;
+    public static float comboTime;
 
     void Update()
     {
+        Debug.Log(combo);
+
         time += Time.deltaTime * speed;
 
         float t = Mathf.Clamp01(time);
@@ -36,7 +41,22 @@ public class FloatingSouls : MonoBehaviour
         if(time >= 1)
         {
             if(!remove)
+            {
                 GameManager.Instance.souls += value;
+
+                if(comboTime + 1 > Time.time)
+                {
+                    combo++;
+                    comboTime = Time.time;    
+                }
+                else
+                {
+                    combo = 1;
+                    comboTime = Time.time;    
+                }
+
+                AudioManager.Instance.PlayControlledOneshot(clip, combo * 0.1f + 0.8f, 1f);
+            }
 
             gameObject.SetActive(false);
             Destroy(gameObject);

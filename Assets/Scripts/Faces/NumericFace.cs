@@ -14,12 +14,15 @@ public class NumericFace : DiceFace
 
     public override double Value(Dice dice)
     {
+        if(dice.upgraded)
+            dice.addResolve *= 3;
+            
         return number;
     }
 
     public override void ResolveEvent(Dice dice)
     {
         if(dice.upgraded)
-            dice.effectRepeats = 2;
+            dice.effectRepeats = 3;
     }
 }

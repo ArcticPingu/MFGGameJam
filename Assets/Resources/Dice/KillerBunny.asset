@@ -13,10 +13,8 @@ MonoBehaviour:
   m_Name: KillerBunny
   m_EditorClassIdentifier: Assembly-CSharp::DiceType
   diceName: Killer Bunny
-  description: 'Dashes around and temporarily disables every die it hits for the
-    current round. Has a 50% chance to duplicate itself at the end of the round.
-    [ANIMAL]'
-  upgradedDescription: It steals all the winnings from the dice it touches.
+  description: 'Scores 10 to 60 in steps of 10. Dashes around and disables every die it hits, so that die scores nothing this round. Blood Dice are immune. Has a 1 in 3 chance to duplicate itself when it scores. [ANIMAL]'
+  upgradedDescription: 'Adds the scores of the dice it disabled to its own.'
   faces:
   - rid: 3539489816320671828
   - rid: 3539489816320671823

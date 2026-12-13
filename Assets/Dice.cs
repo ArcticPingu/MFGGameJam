@@ -81,6 +81,8 @@ public class Dice : MonoBehaviour
         if(addResolve > 0)
         {
             addResolve--;
+            GameManager.Instance.RequestExtra(value, transform.position);
+
             Resolve();
         }
 
@@ -113,30 +115,37 @@ public class Dice : MonoBehaviour
             yield break;
         }
 
-        int throwRollLength = (int)(rollLength * Random.Range(0.7f, 1.3f));
+        const int maxRerolls = 50;
+        int rerolls = 0;
 
-        for (int i = 0; i < throwRollLength; i++)
+        do
         {
-            currentFace = diceType.faces[i % diceType.faces.Count];
-            currentFace.OnShowFace(this);
+            int throwRollLength = (int)(rollLength * Random.Range(0.7f, 1.3f));
 
-            renderer.sprite = currentFace.sprite;
-
-            float speedFactor = 1/speed;
-            float slowDownFactor = Mathf.Pow((float)i/throwRollLength, rollLength / 5);
-
-            rb.linearVelocity = new Vector2(Random.Range(-2f, 2f), Random.Range(-2f, 2f));
-
-            if(!disabled)
-                rb.angularVelocity = Random.Range(-60f, 60f);
-
-            if(rollSoundEffect.Length > 0 && AudioManager.Instance != null && !disabled)
+            for (int i = 0; i < throwRollLength; i++)
             {
-                AudioManager.Instance.PlayControlledOneshot(rollSoundEffect[Random.Range(0,rollSoundEffect.Length)], Random.Range(0.6f,1f), 0.1f);
-            }
+                currentFace = diceType.faces[i % diceType.faces.Count];
+                currentFace.OnShowFace(this);
 
-            yield return new WaitForSeconds(speedFactor + slowDownFactor); //  * Random.Range(0.7f, 1.3f)
+                renderer.sprite = currentFace.sprite;
+
+                float speedFactor = 1/speed;
+                float slowDownFactor = Mathf.Pow((float)i/throwRollLength, rollLength / 5);
+
+                rb.linearVelocity = new Vector2(Random.Range(-2f, 2f), Random.Range(-2f, 2f));
+
+                if(!disabled)
+                    rb.angularVelocity = Random.Range(-60f, 60f);
+
+                if(rollSoundEffect.Length > 0 && AudioManager.Instance != null && !disabled)
+                {
+                    AudioManager.Instance.PlayControlledOneshot(rollSoundEffect[Random.Range(0,rollSoundEffect.Length)], Random.Range(0.6f,1f), 0.1f);
+                }
+
+                yield return new WaitForSeconds(speedFactor + slowDownFactor); //  * Random.Range(0.7f, 1.3f)
+            }
         }
+        while (currentFace.OnLanded(this) && ++rerolls < maxRerolls);
 
         if(!saveUsed)
             rollCallback.Invoke();
@@ -144,8 +153,23 @@ public class Dice : MonoBehaviour
         rolling = false;
     }
 
+    public void BeforeResolve()
+    {
+        currentFace.BeforeResolveEvent(this);
+    }
+
     public void OnDrag()
     {
+        if(GameManager.Instance.state == GameManager.GameState.upgrade)
+        {
+            if(upgraded)
+                return;
+                
+            GameManager.Instance.UpgratedDice();
+            upgraded = true;
+            GetComponent<SpriteLocaShine>().shiny = true;
+        }
+
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
         Vector3 newPos = new Vector3(mousePos.x, mousePos.y, 0);
 
@@ -153,12 +177,7 @@ public class Dice : MonoBehaviour
 
         dragTimeout = 0.3f;
 
-        if(GameManager.Instance.state == GameManager.GameState.upgrade)
-        {
-            GameManager.Instance.UpgratedDice();
-            upgraded = true;
-            GetComponent<SpriteLocaShine>().shiny = true;
-        }
+        
     }
 
     public void OnHover(bool upgrade)
@@ -168,7 +187,7 @@ public class Dice : MonoBehaviour
 
         hoverTimeout = 0.1f;
         
-        if(upgrade)
+        if(upgrade && !upgraded)
             ShowGlow(Color.green, 101);
         else
             ShowGlow(Color.red, 100);
@@ -259,6 +278,37 @@ public class Dice : MonoBehaviour
         this.priority = priority;
         this.glowColor = color;
     }
+
+    Coroutine colorCor;
+    Material overlayMat;
+    public void ShowColorEventCMD()
+    {
+        if (colorCor != null) StopCoroutine(colorCor);
+        colorCor = StartCoroutine(ShowColorEvent());
+    }
+
+    IEnumerator ShowColorEvent()
+    {
+        float time = 0;
+        Color color = overlayRenderer.color;
+
+        while(time < 15)
+        {
+            overlayMat.SetColor("Color_1256EBB7", Color.white * ((15 - time) + 1));
+            time += Time.deltaTime * 5;
+
+            yield return null;
+        }
+
+        overlayMat.SetColor("Color_1256EBB7", Color.white * 4);
+
+    }
+
+    void Awake()
+    {
+        if(overlayRenderer != null)
+            overlayMat = overlayRenderer.material;
+    }
 }
 
 [System.Serializable]
@@ -270,6 +320,9 @@ public abstract class DiceFace
     public virtual void ResolveEvent(Dice dice) {}
     public virtual void OnRollStart(Dice dice) {}
     public virtual void OnShowFace(Dice dice) {}
+    public virtual void BeforeResolveEvent(Dice dice) {}
+    public virtual bool OnLanded(Dice dice) => false;
+
     
     public List<string> tags;
 

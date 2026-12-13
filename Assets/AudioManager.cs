@@ -65,6 +65,10 @@ public class AudioManager : MonoBehaviour
         sfxSource.PlayOneShot(clip);
     }
 
+
+    bool last;
+    float lastTarget;
+
     void Update()
     {
         if (musicSource.volume != volumeTarget)
@@ -74,13 +78,20 @@ public class AudioManager : MonoBehaviour
 
         if(musicSource.clip != (good ? currentSong.goodPart : currentSong.badPart))
         {
+            if(!last)
+            {
+                last = true;
+                lastTarget = volumeTarget;
+            }
+
             volumeTarget = 0;
 
             if(musicSource.volume == 0)
             {
                 musicSource.clip = good ? currentSong.goodPart : currentSong.badPart;
                 musicSource.Play();
-                volumeTarget = 1;
+                last = false;
+                volumeTarget = lastTarget;
             }
 
             Debug.Log(musicSource.clip);
