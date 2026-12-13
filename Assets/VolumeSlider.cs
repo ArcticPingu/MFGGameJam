@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,7 +7,7 @@ using UnityEngine.UI;
 public class VolumeSlider : MonoBehaviour
 {
     const string VolumeKey = "MasterVolume";
-
+    public bool hide;
     Slider slider;
 
     void Awake()

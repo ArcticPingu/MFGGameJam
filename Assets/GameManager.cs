@@ -357,7 +357,7 @@ public class GameManager : MonoBehaviour
 
     public void UpgratedDice()
     {
-        ChangeState(GameState.planing);
+        state = GameState.planing;
     }
 
     public void UpgrateDice()
