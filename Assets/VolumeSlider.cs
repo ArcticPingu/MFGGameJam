@@ -1,0 +1,36 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(Slider))]
+public class VolumeSlider : MonoBehaviour
+{
+    const string VolumeKey = "MasterVolume";
+
+    Slider slider;
+
+    void Awake()
+    {
+        slider = GetComponent<Slider>();
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+
+        float saved = PlayerPrefs.GetFloat(VolumeKey, 1f);
+        slider.SetValueWithoutNotify(saved);
+        AudioListener.volume = saved;
+
+        slider.onValueChanged.AddListener(SetVolume);
+    }
+
+    void OnDestroy()
+    {
+        if (slider != null)
+            slider.onValueChanged.RemoveListener(SetVolume);
+    }
+
+    void SetVolume(float value)
+    {
+        AudioListener.volume = value;
+        PlayerPrefs.SetFloat(VolumeKey, value);
+        PlayerPrefs.Save();
+    }
+}
