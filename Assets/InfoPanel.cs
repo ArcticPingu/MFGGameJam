@@ -65,6 +65,11 @@ public class InfoPanel : MonoBehaviour
 
             if(!updated)
                 UpdateInfo(title, info);
+            else if(this.info.text != info || this.title.text != title)
+            {
+                this.title.text = title;
+                this.info.text = info;
+            }
 
             updated = true;
         }

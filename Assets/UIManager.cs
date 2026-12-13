@@ -17,8 +17,13 @@ public class UIManager : MonoBehaviour
 
     public void ShowInfo(Dice dice)
     {
-        if(GameManager.Instance.state == GameManager.GameState.planing)
-            infoPanel.ShowInfo(dice.diceType.diceName, dice.diceType.description + (dice.upgraded ? "\n\n\n" + dice.diceType.upgradedDescription : ""), dice.gameObject.GetEntityId());
+        var state = GameManager.Instance.state;
+
+        if(state != GameManager.GameState.planing && state != GameManager.GameState.upgrade)
+            return;
+
+        bool showUpgrade = dice.upgraded || state == GameManager.GameState.upgrade;
+        infoPanel.ShowInfo(dice.diceType.diceName, dice.diceType.description + (showUpgrade ? "\n\n\n" + dice.diceType.upgradedDescription : ""), dice.gameObject.GetEntityId());
     }
 
     public void ShowReward()
