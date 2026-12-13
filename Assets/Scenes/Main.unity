@@ -2295,7 +2295,7 @@ MonoBehaviour:
   m_AssetsPPU: 22
   m_RefResolutionX: 384
   m_RefResolutionY: 216
-  m_CropFrame: 3
+  m_CropFrame: 4
   m_GridSnapping: 2
   m_FilterMode: 1
   m_UpscaleRT: 0

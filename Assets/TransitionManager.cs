@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class TransitionManager : MonoBehaviour
 {
     public static TransitionManager Instance;
+    public Canvas canvas;
     void Awake()
     {
         if(Instance!=null)
@@ -25,6 +26,10 @@ public class TransitionManager : MonoBehaviour
         StartCoroutine(SetCurtainAnimation(up, onComplete));
     }
 
+    void Update()
+    {
+        canvas.worldCamera = Camera.main;
+    }
     IEnumerator SetCurtainAnimation(bool up, Action onComplete)
     {
         float target = up ? 610 : 0;
