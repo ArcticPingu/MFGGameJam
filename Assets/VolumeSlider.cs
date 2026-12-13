@@ -23,6 +23,13 @@ public class VolumeSlider : MonoBehaviour
         slider.onValueChanged.AddListener(SetVolume);
     }
 
+    void Start()
+    {
+        float current = PlayerPrefs.GetFloat(VolumeKey, AudioListener.volume);
+        AudioListener.volume = current;
+        slider.SetValueWithoutNotify(current);
+    }
+
     void OnDestroy()
     {
         if (slider != null)

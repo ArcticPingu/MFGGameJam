@@ -8781,7 +8781,7 @@ PlayableDirector:
   m_PlayableAsset: {fileID: 11400000, guid: dea2412bc21bfad4893a56bc021e8996, type: 2}
   m_InitialState: 1
   m_WrapMode: 2
-  m_DirectorUpdateMode: 1
+  m_DirectorUpdateMode: 0
   m_InitialTime: 0
   m_SceneBindings:
   - key: {fileID: -3429728109958092279, guid: dea2412bc21bfad4893a56bc021e8996, type: 2}
